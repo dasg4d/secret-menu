@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Secret Menu</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="لودر واحد فيه 12 درع لجهازك: نت، حماية، سرعة، حرارة، لقطات وألعاب. مجاني، بدون تثبيت.">
+<meta name="theme-color" content="#0b0b0f">
+<meta property="og:title" content="Secret Menu">
+<meta property="og:description" content="لودر واحد، 12 درع لجهازك. مجاني وبدون تثبيت.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://secret-menu-xce.netlify.app/">
+<meta property="og:image" content="https://secret-menu-xce.netlify.app/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://secret-menu-xce.netlify.app/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 1024'%3E%3Crect width='1024' height='1024' rx='200' fill='%230b0b0f'/%3E%3Cg transform='translate(102 92) scale(.8)'%3E%3Cpath fill='%23fff' d='M512,60 L913,222 L913,538 C913,750 760,900 512,973 C264,900 111,750 111,538 L111,222 Z'/%3E%3Cpath d='M275,385 471,470 434,554 239,469zM749,385 553,470 590,554 785,469z' fill='%230b0b0f'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#0b0b0f;--paper:#fff;--soft:#b9b9c6;--panel:#17171d;--line:#2c2c36;--ice:#39d4e8;--warn:#ffb830;--bad:#ff4d4d;--head:Lalezar,"Segoe UI",Tahoma,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--ink);color:var(--paper);font:17px/1.75 "IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--head);font-weight:400;line-height:1.15;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,5vw,52px)}
+p{margin:0;max-width:62ch}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--ice);outline-offset:3px}
+.band{padding-block:clamp(56px,8vw,110px);padding-inline:max(5vw,18px)}
+.in{max-width:1180px;margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:8px 28px;background:var(--paper);color:var(--ink);font-weight:700;text-decoration:none;border-radius:4px 4px 18px 18px;transition:transform .15s}
+.btn:hover{transform:translateY(-3px)}
+.btn.dark{background:var(--panel);color:var(--paper)}
+.btn svg{width:26px;height:26px}
+
+header{position:sticky;top:0;z-index:5;background:var(--ink);border-bottom:1px solid var(--line)}
+header .in{display:flex;align-items:center;gap:clamp(12px,3vw,30px);min-height:64px;padding-inline:max(5vw,18px);max-width:none}
+header a{text-decoration:none;font-size:16px;padding-block:10px}
+header .logo{font:24px/1 var(--head);margin-left:auto;direction:ltr}
+header .join{background:var(--paper);color:var(--ink);font-weight:700;padding:7px 18px;border-radius:4px 4px 12px 12px}
+
+.hero{position:relative;overflow:hidden;min-height:min(780px,calc(100svh - 65px));display:grid;align-items:center}
+.hero .in{width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:4vw;align-items:center}
+.hero h1{font-size:clamp(58px,9.5vw,136px);line-height:.88;direction:ltr;text-align:right}
+.hero p{font-size:clamp(18px,1.7vw,21px);color:var(--soft);margin:22px 0 30px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.small{font-size:14px;color:var(--soft);margin-top:16px}
+#guard{display:block;width:min(760px,128%);margin-inline-end:-22%;margin-block:-60px -170px;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
+#bob{animation:bob 5s ease-in-out infinite alternate}
+@keyframes bob{from{transform:translateY(-12px)}to{transform:translateY(14px)}}
+#eyes>g>path{transition:d .25s}
+#left,#right{transition:transform .5s cubic-bezier(.3,1.6,.5,1);transform-origin:512px 973px;transform-box:view-box}
+.broken #left{transform:rotate(-13deg) translateX(-30px)}.broken #right{transform:rotate(13deg) translateX(30px)}.broken #eyes,.broken #whole{opacity:0}
+
+.white{background:var(--paper);color:var(--ink)}
+.white .lead{color:#4a4a55;margin-top:10px}
+.menu{margin-top:36px;background:radial-gradient(520px 330px at 50% 190px,#24242d,transparent) var(--ink);color:var(--paper);border-radius:22px;overflow:hidden;position:relative}
+.ring{position:relative;height:clamp(250px,34vw,380px);direction:ltr;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.ring.held{cursor:grabbing}
+.ring svg{position:absolute;left:50%;top:50%;width:300px;height:318px;margin:-159px 0 0 -150px;will-change:transform,opacity;cursor:pointer}
+.ring svg *{transform-box:view-box;transform-origin:512px 510px}
+.nav{display:flex;align-items:center;justify-content:center;gap:10px;direction:ltr}
+.nav .go{width:48px;height:48px;flex:none;border-radius:50%;background:var(--panel);display:grid;place-items:center;transition:background .15s,color .15s,transform .15s}
+.nav .go:hover{background:var(--paper);color:var(--ink)}.nav .go:active{transform:scale(.88)}
+.nav .go svg{width:22px;height:22px}
+.dots{display:flex}
+.dots button{padding:12px 4px}.dots i{display:block;width:8px;height:8px;border-radius:4px;background:var(--paper);opacity:.32;transition:width .26s,opacity .26s}
+.dots [aria-current=true] i{width:26px;opacity:1}
+.show{padding:18px clamp(20px,4vw,56px) clamp(24px,3.4vw,44px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px clamp(24px,4vw,56px);align-content:start}
+.show header{all:unset;display:block;grid-column:1/-1;text-align:center}.show header p{margin:6px auto 0;color:var(--soft)}
+.show h3{font-size:clamp(40px,4.8vw,60px)}
+.show ul{margin:0;padding:0;list-style:none;display:grid;gap:9px;align-content:center}
+.show li{padding-inline-start:28px;position:relative}
+.show li::before{content:"";position:absolute;inset-inline-start:0;top:.55em;width:14px;height:15px;background:var(--paper);clip-path:polygon(50% 0,100% 18%,100% 55%,50% 100%,0 55%,0 18%)}
+.show .soft{color:var(--soft)}
+.demo{background:var(--panel);border-radius:4px 4px 18px 18px;padding:18px 20px;min-height:148px;display:grid;align-content:center;gap:10px;font-size:15px}
+.demo svg{display:block;width:100%;height:auto}
+.big{font:46px/1 var(--head)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.bar{height:12px;background:var(--line);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--paper);border-radius:6px}
+.ltr{direction:ltr;unicode-bidi:isolate}
+@media(min-width:861px){.nav .go{position:absolute;top:calc(clamp(250px,34vw,380px)/2 - 24px)}.nav .go:first-child{left:26px}.nav .go:last-child{right:26px}}
+
+.how{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(30px,6vw,90px);align-items:start}
+.how ol{margin:0;padding:0;list-style:none}
+.how li{padding-block:20px;border-bottom:1px solid var(--line)}.how li:first-child{padding-top:0}
+.how b{display:block;font:27px/1.3 var(--head);font-weight:400}
+.how li>span{color:var(--soft)}
+kbd{font:600 14px/1 inherit;background:var(--paper);color:var(--ink);padding:3px 9px;border-radius:5px;direction:ltr;display:inline-block}
+
+.game{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,5vw,70px);align-items:center}
+#pad{width:100%;min-height:310px;border-radius:4px 4px 34px 34px;background:var(--ink);color:var(--paper);font:clamp(28px,4vw,44px)/1.2 var(--head);padding:20px;touch-action:manipulation}
+#pad.wait{background:#7d1d1d}#pad.go{background:#3dff6e;color:var(--ink)}
+.score{display:flex;gap:34px;margin-top:22px}.score b{display:block;font:40px/1.1 var(--head);font-weight:400}
+
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:20px 0;font-weight:700;font-size:19px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:30px/1 var(--head)}details[open] summary::after{content:"−"}
+details p{padding-bottom:22px;color:var(--soft)}
+.end{text-align:center}.end p{margin:14px auto 28px}
+.end h2{font-size:clamp(42px,8vw,96px)}
+footer{border-top:1px solid var(--line);padding:26px max(5vw,18px);display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;color:var(--soft);font-size:15px}
+
+dialog{border:0;padding:0;background:var(--paper);color:var(--ink);border-radius:4px 4px 34px 34px;width:min(520px,92vw)}
+dialog::backdrop{background:#000c}
+dialog div{padding:34px;display:grid;gap:14px;justify-items:start}
+dialog h2{font-size:42px}
+dialog .btn{background:var(--ink);color:var(--paper)}
+
+@media(max-width:860px){
+ .hero .in,.show,.how,.game{grid-template-columns:minmax(0,1fr)}
+ .hero{padding-top:34px;padding-bottom:0}.hero .in{gap:0}
+ #guard{width:116%;margin:0 -8% -120px}
+ header .hide{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <a class="logo" href="#top">SECRET MENU</a>
+  <a class="hide" href="#menu">المنيو</a><a class="hide" href="#how">كيف يشتغل</a><a class="hide" href="#game">تحدّى الدرع</a>
+  <a class="join" href="https://discord.gg/xce" target="_blank" rel="noopener">ديسكورد XCE</a>
+</div></header>
+
+<main id="top">
+<section class="band hero"><div class="in">
+  <div>
+    <h1>SECRET<br>MENU</h1>
+    <p>لودر واحد فيه <span class="count"></span> درع لجهازك. واحد يفحص نتك، وواحد يحرسك، وواحد يطقطق عليك وأنت تخسر.</p>
+    <div class="cta">
+      <a class="btn" href="https://discord.gg/xce" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4a19.8 19.8 0 0 0-4.9-1.5l-.7 1.3a18.3 18.3 0 0 0-5.4 0l-.7-1.3a19.7 19.7 0 0 0-4.9 1.5C.5 9-.3 13.6.1 18.1a19.9 19.9 0 0 0 6 3l1.3-2a13 13 0 0 1-2-.9l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4-2 .9 1.3 2a19.8 19.8 0 0 0 6-3c.5-5.2-.8-9.7-3.6-13.7zM8 15.3c-1.2 0-2.2-1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm8 0c-1.2 0-2.2-1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></svg>حمّله من الديسكورد</a>
+      <a class="btn dark" href="#menu">افتح المنيو</a>
+    </div>
+    <p class="small">مجاني، لويندوز 10 و11، وبدون تثبيت.</p>
+  </div>
+  <svg id="guard" viewBox="0 0 1024 1040" role="button" tabindex="0" aria-label="الدرع. اضغط عليه">
+    <g id="bob">
+      <g id="left"><path fill="#fff" d="M512,60 L560,220 L460,400 L560,560 L470,740 L512,973 C264,900 111,750 111,538 L111,222 Z"/></g>
+      <g id="right"><path fill="#fff" d="M512,60 L913,222 L913,538 C913,750 760,900 512,973 L470,740 L560,560 L460,400 L560,220 Z"/><path fill="#dcdce4" d="M913,222 L913,538 C913,750 760,900 512,973 C700,880 800,740 800,538 L800,176 Z"/></g>
+      <path id="whole" fill="#fff" d="M430,93 L512,60 L594,93 L594,700 L560,955 L512,973 L464,955 L430,700 Z"/>
+      <g id="eyes" fill="#0b0b0f"><g transform="translate(355 470)"><path id="eyeA"/></g><g transform="translate(669 470)"><path id="eyeB"/></g></g>
+    </g>
+  </svg>
+</div></section>
+
+<section class="band white" id="menu"><div class="in">
+  <h2>لف المنيو وشف وش يسوي كل درع</h2>
+  <p class="lead">اسحب يمين ويسار، أو اضغط الأسهم. كذا بالضبط يلف داخل اللودر. الأرقام هنا للتوضيح.</p>
+  <div class="menu" id="wheel" role="group" aria-label="دروع اللودر"><div class="ring" id="ring"></div>
+   <div class="nav"><button class="go" id="prev" aria-label="الدرع اللي على اليسار"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5 8 12l7 7"/></svg></button><div class="dots" id="dots"></div><button class="go" id="next" aria-label="الدرع اللي على اليمين"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button></div>
+   <div class="show" id="show" aria-live="polite"></div></div>
+</div></section>
+
+<section class="band" id="how"><div class="in how">
+  <div><h2>ملف واحد، وكل شي جوّاه</h2><p style="color:var(--soft);margin-top:14px">ما فيه تثبيت ولا مجلدات تضيع. تفتح اللودر، تختار، وتضغط START.</p></div>
+  <ol>
+    <li><b>ادخل الديسكورد ونزّل اللودر</b><span>خذه من عندنا بس. أي نسخة من مكان ثاني لا تفتحها.</span></li>
+    <li><b>اختر درعك واضغط <span class="ltr">START</span></b><span>اللودر يصك ويفتح لك البرنامج، فما يصير عندك شيئين مفتوحين.</span></li>
+    <li><b>تبي غيره؟ زر «الرجوع»</b><span>فوق في كل برنامج، يرجّعك للمنيو على طول.</span></li>
+  </ol>
+</div></section>
+
+<section class="band white" id="game"><div class="in game">
+  <div><h2>تقدر تسبق الدرع؟</h2><p class="lead">اضغط أول ما تصير الشاشة خضرا. هذي نسخة صغيرة من درع الريأكشن اللي داخل اللودر.</p>
+    <div class="score"><div><b id="last">—</b>آخر محاولة</div><div><b id="best">—</b>أفضل رقم لك</div></div></div>
+  <button id="pad">اضغط وابدأ</button>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2 style="margin-bottom:18px">قبل ما تسأل</h2>
+  <details><summary>ليش ويندوز يحذّرني لما أفتحه؟</summary><p>لأن البرنامج بدون توقيع رقمي، والتوقيع يكلّف فلوس كل سنة. التحذير طبيعي لأي برنامج جديد. إذا مو مرتاح افحصه أول، وحمّله من الديسكورد حقنا بس.</p></details>
+  <details><summary>ينفع مع أي لعبة؟</summary><p>الأشياء اللي تطلع فوق اللعبة تحتاجها تكون Borderless أو Windowed. وما فيه أي درع يعدّل على ملفات اللعبة. بعض الألعاب والبطولات تمنع الكروسهير الخارجي، فشيّك على قوانين لعبتك.</p></details>
+  <details><summary>وش يحتاج جهازي؟</summary><p>ويندوز 10 أو 11. درع الحرارة يقرأ كروت NVIDIA، ودرع اللقطات يستخدم Xbox Game Bar الموجود في ويندوز، ودرع الألعاب يقرأ مكتبة ستيم.</p></details>
+  <details><summary>يرسل بياناتي لأحد؟</summary><p>لا. ملاحظاتك وأرقامك وإعداداتك تنحفظ على جهازك. درع النت يتصل بالإنترنت عشان يقيس سرعتك وبنقك، وهذا شغله.</p></details>
+</div></section>
+
+<section class="band white end"><div class="in">
+  <h2>المنيو ينتظرك</h2><p>التحميل والتحديثات والطقطقة، كلها في ديسكورد XCE.</p>
+  <a class="btn" style="background:var(--ink);color:var(--paper)" href="https://discord.gg/xce" target="_blank" rel="noopener">ادخل الديسكورد</a>
+</div></section>
+</main>
+<footer><span class="ltr">SECRET MENU · XCE</span><span>الأصوات من <a href="https://elevenlabs.io" target="_blank" rel="noopener" class="ltr">elevenlabs.io</a>، وللاستخدام غير التجاري</span><span>فيه شي سري بالصفحة. الدرع يعرفه.</span></footer>
+
+<dialog id="secret"><div><h2>كسرته! وش سوّيت؟</h2><p>أنت الحين من اللي يعرفون السر: داخل اللودر، اضغط على الدرع خمس مرات بسرعة ويصير فيه نفس الشي.</p><p>وإذا وصلت لهنا، قل بالديسكورد: <b>«الدرع انكسر»</b>، وبنعرف إنك فضولي.</p><button class="btn" id="shut">رجّع الدرع مكانه</button></div></dialog>
+
+<script>
+{
+const $=s=>document.querySelector(s),B='M512,60 L913,222 L913,538 C913,750 760,900 512,973 C264,900 111,750 111,538 L111,222 Z';
+const bar=(n,v,p)=>`<div><div class="row"><span>${n}</span><b class="ltr">${v}</b></div><div class="bar"><i style="width:${p}%"></i></div></div>`;
+const rows=a=>a.map(([x,y,c])=>`<div class="row"><span>${x}</span><b class="ltr" style="color:${c||'inherit'}">${y}</b></div>`).join('');
+const apps=[
+{n:'درع النت',t:'نتك بطيء؟ يقول لك وين الخلل بالضبط.',l:['يفحص الراوتر والـDNS وسيرفر لعبتك','درع يمشي على سطح المكتب ويطقطق عليك بصوته','يحسب خساراتك ويطلع لك تقرير كل أسبوع'],d:()=>rows([['الراوتر','2 ms'],['سيرفر اللعبة','48 ms'],['أعصابك','مقطوعة','var(--bad)']])},
+{n:'درع الفيروسات',y:'M450,300 A130,130 0 1 1 449,300 Z M545,525 L680,670',t:'يفحص جهازك بمحرك الحماية اللي في ويندوز.',l:['ملف واحد، أو مجلد، أو الجهاز كله','يوريك اسم الفيروس ومكانه','يحذف المصاب بعد ما يتأكد منك'],d:()=>`<span class="big">نظيف ✓</span><span>ما لقى شي. جرّب تفتح ملفات أقل من ناس ما تعرفهم.</span>`},
+{n:'درع الحماية',y:'M330,500 L460,640 L700,370',t:'أحد طفّى حماية ويندوز؟ يرجّعها كاملة.',l:['يفحص كل طبقة بدون ما يغيّر شي','يرجّع الخدمات والجدار الناري والإعدادات','يعلّمك وش بقي ناقص بصراحة'],d:()=>rows([['الحماية اللحظية','شغالة ✓'],['الجدار الناري','شغال ✓'],['SmartScreen','ناقص','var(--bad)']])},
+{n:'درع السرعة',y:'M560,290 L400,530 L620,500 L470,720',t:'يوريك مين ياكل جهازك، وينظّف وراه.',l:['أكثر البرامج أكلًا للرام، وتسكّرها بزر','ينظّف الملفات المؤقتة القديمة','يوقف البرامج اللي تشتغل مع الويندوز'],d:()=>bar('الرام','19.2 / 32 GB',60)+bar('المعالج','23 %',23)},
+{n:'درع الحرارة',y:'M512,300 L512,590 M512,650 m-62,0 a62,62 0 1 0 124,0 a62,62 0 1 0 -124,0',t:'كرت الشاشة سخن؟ الدرع يعرق قبلك.',l:['حرارة الكرت واستهلاكه ومراوحه','رسم لآخر ثلاث دقايق','شاشة صغيرة فوق اللعبة'],d:()=>`<div class="row"><span class="big ltr">67°C</span><span>عادي، كمّل لعب</span></div><svg viewBox="0 0 400 70"><polyline fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round" points="0,58 40,54 80,56 120,40 160,36 200,30 240,33 280,22 320,25 360,18 400,20"/></svg>`},
+{n:'درع اللقطات',y:'M420,340 L680,500 L420,660 Z',t:'فزت؟ احفظها قبل ما يقولون كذاب.',l:['زر واحد يحفظ آخر 30 ثانية','يستخدم مسجّل ويندوز نفسه، بدون برامج زيادة','تشغّل اللقطة وتسمّيها وتحذفها من مكان واحد'],d:()=>`<div class="row"><kbd>F8</kbd><span>انحفظت آخر 30 ثانية</span></div><div class="bar"><i style="width:100%"></i></div>`},
+{n:'درع الألعاب',y:'M340,500 L500,500 M420,420 L420,580 M620,450 L620,452 M700,550 L700,552',t:'كل ألعابك بمكان واحد، ومعها فضيحة ساعاتك.',l:['يقرأ مكتبة ستيم بالصور والساعات','تضيف أي لعبة من برّا ستيم','ترتّبها بآخر لعب أو بالأكثر'],d:()=>rows([['هالأسبوعين','41 ساعة'],['نومك هالأسبوعين','ما نبي نتكلم','var(--warn)']])},
+{n:'درع التحميل',y:'M512,300 L512,560 M400,460 L512,570 L624,460 M350,680 L674,680',t:'مجلد التنزيلات حقك فوضى. خلّه عليه.',l:['يرتّب الملفات حسب نوعها','يطلّع المكرر ويرسله للسلة','زر واحد يرجّع كل شي مكانه'],d:()=>bar('برامج','14',70)+bar('صور','9',45)+bar('مضغوطات','6',30)},
+{n:'درع التركيز',y:'M512,300 L512,420 M512,580 L512,700 M312,500 L432,500 M592,500 L712,500',t:'كروسهير بنص الشاشة، على كيفك.',l:['خمسة أشكال وستة ألوان','تتحكم بالحجم والسماكة والشفافية','ما يلمس اللعبة، نافذة شفافة فوقها'],d:()=>`<svg viewBox="0 0 400 110"><rect width="200" height="110" fill="#e6e6ec"/><rect x="200" width="200" height="110" fill="#0b0b0f"/><path d="M200,20V46M200,64V90M165,55H191M209,55H235" stroke="#0b0b0f" stroke-width="9"/><path d="M200,21V45M200,65V89M166,55H190M210,55H234" stroke="#3dff6e" stroke-width="5"/></svg>`},
+{n:'درع النوم',y:'M600,330 A190,190 0 1 0 690,620 A160,160 0 0 1 600,330 Z',t:'تقول «آخر قيم» من الساعة 2؟ هذا لك.',l:['يطفّي الجهاز بالوقت اللي تختاره','ينبهك قبلها، ويهزّئك إذا مدّدت','يحفظ متى نمت آخر أسبوع'],d:()=>`<div class="row"><span class="big ltr">04:59</span><span>باقي. ودّع أخوياك.</span></div>`},
+{n:'درع الريأكشن',y:'M512,520 m-170,0 a170,170 0 1 0 340,0 a170,170 0 1 0 -340,0 M512,520 L590,430',t:'يقيس يدك، ويقول الحقيقة حتى لو توجع.',l:['ردة الفعل، وسرعة الضغط، والتصويب','يحفظ أفضل أرقامك','يوريك إذا تحسّنت أو خربت'],d:()=>rows([['ردة الفعل','212 ms'],['ضغطات بالثانية','8.4'],['التصويب','610 ms']])},
+{n:'درع الملاحظات',y:'M360,370 L664,370 M360,500 L664,500 M360,630 L540,630',t:'اكتب كود الروم بدون ما تطلع من اللعبة.',l:['زر يفتح لك ملاحظة سريعة','تثبّت المهم فوق اللعبة','يرجّع لك اللي حذفته بالغلط'],d:()=>`<div class="row"><kbd>Ctrl + Alt + N</kbd></div><b>روم الأخويا: 4821</b><span class="soft">لا تنسى تسوي سيف هالمرة</span>`}];
+document.querySelectorAll('.count').forEach(e=>e.textContent=apps.length);
+// the ring: one shield in front, the others beside it, like in the loader
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,ring=$('#ring'),show=$('#show'),N=apps.length,wrap=i=>((i%N)+N)%N;
+const eyes='M275,384 L470,469 L434,554 L238,469 Z M749,384 L554,469 L590,554 L786,469 Z';
+const card=a=>`<header><h3>${a.n}</h3><p>${a.t}</p></header><ul>${a.l.map(x=>`<li>${x}</li>`).join('')}</ul><div class="demo">${a.d()}</div>`;
+ring.innerHTML=apps.map((a,i)=>`<svg data-i="${i}" viewBox="60 40 904 960" aria-hidden="true"><g class="turn"><path fill="#fff" d="${B}"/><path class="mark" d="${a.y||eyes}" ${a.y?'fill="none" stroke="#0b0b0f" stroke-width="58" stroke-linecap="round" stroke-linejoin="round"':'fill="#0b0b0f"'}/><path class="eyes" d="${eyes}" fill="#0b0b0f" visibility="hidden"/></g></svg>`).join('');
+$('#dots').innerHTML=apps.map((a,i)=>`<button data-i="${i}" aria-label="${a.n}"><i></i></button>`).join('');
+const S=[...ring.children],dots=[...$('#dots').children];
+let pos=0,speed=0,target=0,spread=1,run=0,last=0,visit=0;
+// every card gets the height of the tallest, so the page below never jumps
+const level=()=>{show.style.minHeight='';const was=show.innerHTML;let h=0;for(const a of apps){show.innerHTML=card(a);h=Math.max(h,show.offsetHeight)}show.innerHTML=was;show.style.minHeight=h+'px'};
+const place=()=>{
+ const w=ring.clientWidth,big=Math.min(1,ring.clientHeight/360,w/560+.12),R=Math.max(Math.min(w*.4,460),big*340),open=1-(1-spread)**3;
+ S.forEach((s,i)=>{let d=(i-pos)%N;if(d>N/2)d-=N;if(d<-N/2)d+=N;
+  const a=Math.max(-1.5,Math.min(1.5,d*.62)),z=Math.cos(a),k=big*(.19+.81*z**4);
+  let o=Math.max(0,Math.min(1,(2.7-Math.abs(d))/.6))*(.16+.84*z**2.4);if(Math.abs(d)>.5)o*=open;
+  s.style.transform=`translate(${Math.sin(a)*R*open}px,${-(1-z)*16}px) scale(${k*(.3+.7*z)},${k})`;
+  s.style.opacity=o;s.style.visibility=o<.01?'hidden':'visible';s.style.zIndex=Math.round(z*1000)})};
+const pick=way=>{const i=wrap(target);visit++;show.innerHTML=card(apps[i]);dots.forEach((b,k)=>b.setAttribute('aria-current',k==i));
+ if(calm||!way)return;
+ show.animate([{opacity:0,transform:`translateX(${way*60}px)`},{opacity:1,transform:'none'}],{duration:420,easing:'cubic-bezier(.2,.8,.3,1)'});
+ if(apps[i].y){const m=S[i].querySelector('.mark');m.setAttribute('pathLength',1);m.animate([{strokeDasharray:'1 2',strokeDashoffset:1},{strokeDasharray:'1 2',strokeDashoffset:0}],{duration:560,delay:110,fill:'backwards',easing:'ease-in-out'}).onfinish=()=>m.removeAttribute('pathLength')}};
+const mv=(x,y=0)=>`translate(${x}px,${y}px)`,ro=a=>`rotate(${a}deg)`,sc=(x,y=x)=>`scale(${x},${y})`;
+const acts=[[700,sc(1),sc(1,.1),sc(1),sc(1,.1),sc(1)],[1300,mv(0),mv(90,-50),mv(70,60),mv(-80,50),mv(-60,-50),mv(0)],[700,sc(1),sc(.7),sc(1.35),sc(.95),sc(1)],[620,mv(0),mv(0,-60),mv(0,40),mv(0,-14),mv(0)],[900,mv(0),mv(16),mv(-16),mv(18),mv(-18),mv(14),mv(-8),mv(0)],[760,mv(0),mv(-60),mv(110),mv(0)],[1000,ro(0),ro(-20),ro(20),ro(-14),ro(12),ro(0)],[950,mv(0),mv(0,-120),mv(0),mv(0,-46),mv(0),mv(0,-12),mv(0)],[900,'rotate(0deg) scale(1)','rotate(45deg) scale(1.4)','rotate(90deg) scale(.8)','rotate(90deg) scale(1)'],[1500,ro(0),ro(-22),ro(18),ro(-10),ro(0)],[900,ro(0),ro(380),ro(354),ro(360)],[900,mv(0),mv(40),mv(-40),mv(26),mv(-12),mv(0)]];
+const act=i=>{const [ms,...k]=acts[i];S[i].querySelector('.mark').animate(k.map(transform=>({transform,easing:'ease-in-out'})),ms)};
+const landed=()=>{const mine=visit,i=wrap(target);if(!calm)setTimeout(()=>{if(mine==visit&&!run)act(i)},apps[i].y?420:150)};
+const frame=t=>{
+ const dt=Math.min(.05,(t-last)/1000||.016);last=t;
+ for(let i=0;i<4;i++){const h=dt/4;speed+=(Math.max(-1.6,Math.min(1.6,target-pos))*105-speed*15.5)*h;pos+=speed*h}
+ spread=Math.min(1,spread+dt*1.7);
+ if(Math.abs(target-pos)<.004&&Math.abs(speed)<.03&&spread>=1){pos=target;speed=0;run=0;place();landed();return}
+ place();run=requestAnimationFrame(frame)};
+const roll=()=>{if(calm){pos=target;spread=1;place();return}if(!run){last=performance.now();run=requestAnimationFrame(frame)}};
+const go=n=>{if(n){target+=n;pick(Math.sign(n));roll()}};
+const goTo=i=>{const d=wrap(i-target);go(d>N/2?d-N:d)};
+// the front one flips and shows its face
+const flip=async s=>{if(s.busy)return;s.busy=1;const t=s.querySelector('.turn'),m=s.querySelector('.mark'),e=s.querySelector('.eyes'),half=(a,b)=>calm?0:t.animate([{transform:sc(a,1)},{transform:sc(b,1)}],{duration:170,easing:'ease-in-out'}).finished;
+ for(const on of [1,0]){await half(1,0);m.setAttribute('visibility',on?'hidden':'visible');e.setAttribute('visibility',on?'visible':'hidden');await half(0,1);if(on)await new Promise(r=>setTimeout(r,1000))}
+ s.busy=0};
+let hold=null;
+ring.onpointerdown=e=>{if(e.button)return;hold={id:e.pointerId,x:e.clientX,pos,v:0,moved:0}};
+ring.onpointermove=e=>{if(!hold||e.pointerId!=hold.id)return;const d=e.clientX-hold.x;if(!hold.moved&&Math.abs(d)<7)return;
+ if(!hold.moved){hold.moved=1;ring.setPointerCapture(e.pointerId);ring.classList.add('held');cancelAnimationFrame(run);run=0;speed=0;spread=1;hold.pos=pos;hold.x=e.clientX;return}
+ const to=hold.pos-d/Math.max(130,Math.min(230,ring.clientWidth*.3));hold.v=hold.v*.6+(to-pos)*.4;pos=to;place();
+ const near=Math.round(pos);if(near!=target){const way=Math.sign(near-target);target=near;pick(way)}};
+const drop=()=>{if(!hold)return;const h=hold;hold=null;ring.classList.remove('held');if(!h.moved)return;ring.dragged=performance.now();
+ const more=Math.abs(h.v)>.03?Math.sign(h.v):0;if(more&&Math.abs(pos+more*.5-target)>.5)go(more);else roll()};
+addEventListener('pointerup',drop);addEventListener('pointercancel',drop);
+ring.onclick=e=>{if(performance.now()-(ring.dragged||-999)<80)return;const s=e.target.closest('svg');if(!s)return;const i=+s.dataset.i;i==wrap(target)?flip(s):goTo(i)};
+$('#prev').onclick=()=>go(-1);$('#next').onclick=()=>go(1);
+$('#dots').onclick=e=>{const b=e.target.closest('button');if(b)goTo(+b.dataset.i)};
+$('#wheel').onkeydown=e=>{const n={ArrowLeft:-1,ArrowRight:1}[e.key];if(n){e.preventDefault();go(n)}};
+pick(0);level();place();
+let wide=innerWidth;addEventListener('resize',()=>{if(wide!=innerWidth){wide=innerWidth;level()}place()});
+if(document.fonts)document.fonts.ready.then(level);
+// the first time it is seen, the others come out from behind the first and the ring spins once
+if(!calm&&'IntersectionObserver'in window){spread=0;place();const io=new IntersectionObserver(x=>{if(x[0].isIntersecting){io.disconnect();target+=N;roll()}},{threshold:.5});io.observe(ring)}
+
+// the shield: its eyes follow the pointer, five quick pokes break it
+const arc='M-110,50 Q0,-150 110,50 L62,72 Q0,-46 -62,72 Z',looks={calm:['M-80,-85 L116,0 L80,85 L-116,0 Z','M80,-85 L-116,0 L-80,85 L116,0 Z'],happy:[arc,arc],wink:['M-80,-85 L116,0 L80,85 L-116,0 Z',arc]};
+const face=n=>{$('#eyeA').setAttribute('d',looks[n][0]);$('#eyeB').setAttribute('d',looks[n][1])};face('calm');
+const g=$('#guard');
+if(!calm)addEventListener('pointermove',e=>{const r=g.getBoundingClientRect(),x=(e.clientX-r.left-r.width/2)/innerWidth,y=(e.clientY-r.top-r.height/2)/innerHeight;$('#eyes').setAttribute('transform',`translate(${Math.max(-1,Math.min(1,x*1.6))*48} ${Math.max(-1,Math.min(1,y*1.6))*34})`)},{passive:true});
+let pokes=0,at=0,rest;
+const poke=()=>{const t=performance.now();pokes=t-at<1500?pokes+1:1;at=t;clearTimeout(rest);face(pokes%2?'wink':'happy');
+ if(pokes>=5){pokes=0;g.classList.add('broken');setTimeout(()=>$('#secret').showModal(),650)}else rest=setTimeout(()=>face('calm'),900)};
+g.onclick=poke;g.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();poke()}};
+$('#shut').onclick=()=>$('#secret').close();
+$('#secret').onclose=()=>{g.classList.remove('broken');face('calm')};
+document.querySelectorAll('.cta a').forEach(a=>{a.onmouseenter=()=>face('happy');a.onmouseleave=()=>face('calm')});
+
+// reaction game
+const pad=$('#pad');let state='idle',timer,start,best=null;
+try{best=+localStorage.getItem('sm-best')||null}catch{}
+const ms=v=>v?`${v} ms`:'—';$('#best').textContent=ms(best);
+pad.onpointerdown=pad.onkeydown=e=>{
+ if(e.type=='keydown'){if(e.repeat||(e.key!=' '&&e.key!='Enter'))return;e.preventDefault()}
+ else if(e.button)return;
+ if(state=='wait'){clearTimeout(timer);state='idle';pad.className='';pad.textContent='بدري! الدرع يضحك عليك. مرة ثانية';return}
+ if(state=='go'){const v=Math.round(performance.now()-start);state='idle';pad.className='';$('#last').textContent=ms(v);
+  if(!best||v<best){best=v;try{localStorage.setItem('sm-best',v)}catch{}$('#best').textContent=ms(v)}
+  pad.textContent=v<180?'وش هذا؟ أنت بشر؟':v<230?'سريع! بس لا تغتر':v<300?'عادي. مثل قيمك':'نايم؟ اغسل وجهك وارجع';return}
+ state='wait';pad.className='wait';pad.textContent='انتظر الأخضر...';
+ timer=setTimeout(()=>{state='go';pad.className='go';pad.textContent='الحين!';requestAnimationFrame(()=>start=performance.now());start=performance.now()},1500+Math.random()*3000)};
+}
+</script>
+</body>
+</html>
