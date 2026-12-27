@@ -118,6 +118,80 @@ dialog .btn{background:var(--ink);color:var(--paper)}
  header .hide{display:none}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+/* 3D */
+#guard{position:relative;display:block;width:auto;height:min(720px,calc(100svh - 70px));margin:-40px 0 -40px -5vw;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+#guard:active{cursor:grabbing}
+#guard canvas{position:absolute;inset:0;width:100%;height:100%}
+#guard>svg{width:100%;height:100%}
+.gl #guard>svg{display:none}
+html:not(.gl) #guard canvas,html:not(.gl) .ring canvas{display:none}
+#tag{position:absolute;left:0;top:0;padding:5px 14px;background:var(--paper);color:var(--ink);font-weight:700;font-size:15px;border-radius:4px 4px 12px 12px;pointer-events:none;opacity:0;transition:opacity .15s;white-space:nowrap}
+.ring canvas{position:absolute;inset:0 0 -34px;width:100%;height:calc(100% + 34px);pointer-events:none}
+.gl .ring svg{opacity:0!important}
+.dots{position:relative;z-index:2}
+.show{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:center}
+.show li b{display:block;line-height:1.5}.show li span{color:var(--soft);font-size:15.5px;line-height:1.6;display:block}
+.show li::before{top:.42em}
+.scene{perspective:1300px;container-type:inline-size;padding:26px 0 40px;direction:rtl}
+.win{position:relative;font-size:1.95cqw;line-height:1.5;width:92cqw;aspect-ratio:1040/690;margin-inline:auto;transform-style:preserve-3d;transform:rotateX(var(--rx,7deg)) rotateY(var(--ry,-15deg));will-change:transform}
+.win>.plate{position:absolute;inset:0;background:#0d0d12;border:1px solid #34343f;border-radius:1.4em}
+.win>.plate.b{transform:translateZ(-26px);background:#050508;border-color:#22222a}.win>.plate.c{transform:translateZ(-13px);background:#1b1b22;border-color:#2a2a33}
+.win>.under{position:absolute;inset:6% 4%;transform:translateZ(-90px) translateY(12%);background:#000;filter:blur(26px);opacity:.75;border-radius:2em}
+.win .top{position:absolute;inset:0 1.6em auto;height:3em;display:flex;align-items:center;justify-content:space-between;font-weight:700;transform:translateZ(12px)}
+.win .top i{display:block;width:1em;height:1em;background:linear-gradient(45deg,transparent 44%,var(--soft) 44% 56%,transparent 56%),linear-gradient(-45deg,transparent 44%,var(--soft) 44% 56%,transparent 56%)}
+.win .face{position:absolute;inset:10% 4% auto auto;width:33%;text-align:center;transform-style:preserve-3d}
+.win .face svg{display:block;width:72%;margin:0 auto 1.6em;transform:translateZ(62px);filter:drop-shadow(0 1.6em 1em #000a);transition:fill .3s}
+.win .face b{display:block;font:2em/1.25 var(--head);font-weight:400;transform:translateZ(34px)}.win .face span{display:block;color:var(--soft);transform:translateZ(24px)}
+.win .work{position:absolute;inset:11% 41% 5% 3.5%;display:flex;flex-direction:column;justify-content:center;gap:1em;transform-style:preserve-3d}
+.win .work>*{transform:translateZ(calc(16px + var(--i,0)*7px))}
+.win h4{margin:0;font-size:1.05em}
+.tabs{display:flex;flex-wrap:wrap;gap:.55em}.tabs>*{flex:1 1 auto;text-align:center;background:#1d1d25;border-radius:.3em .3em .9em .9em;padding:.55em .8em;font-weight:600;white-space:nowrap}
+.tabs .on,.tile.on,.tabs [aria-pressed=true]{background:var(--paper);color:var(--ink)}
+.tabs svg{width:2em;height:2em;display:block;margin:auto}.tabs button i{display:block;width:1.5em;height:1.5em;border-radius:50%;margin:.1em auto}
+#inks [aria-pressed=true]{background:#1d1d25;box-shadow:0 0 0 2px var(--paper)}
+.rows{display:grid;gap:.45em}.rows div{display:flex;justify-content:space-between;gap:1em;background:var(--panel);border-radius:.6em;padding:.6em 1em}
+.act{background:var(--paper);color:var(--ink);text-align:center;font-weight:700;font-size:1.15em;padding:.7em;border-radius:.3em .3em 1.1em 1.1em}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:.6em}.tile{background:#1d1d25;text-align:center;font-weight:600;padding:.75em;border-radius:.3em .3em .9em .9em}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:.6em}.nums div{background:var(--panel);border-radius:.6em;padding:.6em .9em}.nums b{display:block;font-size:1.3em}.nums span,.box small{color:var(--soft)}
+.box{background:var(--panel);border-radius:.6em;padding:.7em}.plot{width:100%;height:5.4em;display:block}
+.heat{display:flex;align-items:center;gap:1.4em}.heat b{font:4em/1 var(--head);font-weight:400;min-width:1.7em}.heat label{flex:1;font-weight:600}
+input[type=range]{display:block;width:100%;height:30px;margin:0;accent-color:var(--paper);cursor:pointer;direction:ltr}
+.covers{display:grid;grid-template-columns:repeat(3,1fr);gap:.7em}.covers div{background:var(--panel);border-radius:.6em;padding:.6em}.covers svg{width:100%;background:#24242e;border-radius:.4em;display:block;margin-bottom:.4em}.covers b,.covers span{display:block;font-size:.95em}.covers span{color:var(--soft);text-align:right}
+.aim svg{display:block;width:100%;border-radius:.7em}
+.clock{font:5em/1 var(--head);text-align:center;background:var(--panel);border-radius:.2em;padding:.22em 0 .16em}
+.green{background:#3dff6e;color:var(--ink);font:3em/1 var(--head);text-align:center;padding:.65em;border-radius:.15em .15em .4em .4em}
+.write{display:flex;gap:.6em}.write span{flex:1;background:var(--panel);color:var(--soft);padding:1em;border-radius:.6em}.write b{background:var(--paper);color:var(--ink);padding:1em 1.5em;border-radius:.3em .3em .9em .9em}
+.chip{position:absolute;left:-3%;bottom:-5%;background:var(--paper);color:var(--ink);padding:.7em 1.4em .8em;border-radius:.4em .4em 1.3em 1.3em;transform:translateZ(105px);box-shadow:0 1.6em 2.4em #000b;text-align:center;line-height:1.3}
+.chip b{display:block;font:2.1em/1.2 var(--head);font-weight:400}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* one file, twelve inside: the pile closes as the page scrolls */
+.pile{perspective:1500px;height:clamp(330px,38vw,470px);margin-top:20px;direction:ltr}
+.pile>div{position:relative;width:min(290px,58vw);aspect-ratio:1;margin:0 auto;top:clamp(110px,14vw,170px);transform-style:preserve-3d;transform:rotateX(60deg) rotateZ(calc(-42deg + var(--o)*14deg))}
+.pile i{position:absolute;inset:0;border-radius:24px;background:#1a1a22;border:1px solid #3a3a46;display:grid;place-items:center;transform:translateZ(calc(var(--k)*(5px + var(--o)*21px) - var(--o)*70px))}
+.pile i:nth-child(even){background:#14141a}
+.pile i:last-child{background:var(--paper);border-color:var(--paper)}
+.pile i svg{width:58%}
+.how{align-items:center}
+
+#pad{box-shadow:0 7px 0 #1f1f28,0 14px 0 #2a2a35,0 34px 40px #0005;transition:transform .07s,box-shadow .07s}
+#pad:active{transform:translateY(11px);box-shadow:0 1px 0 #1f1f28,0 3px 0 #2a2a35,0 12px 18px #0005}
+#pad.wait{box-shadow:0 7px 0 #5c1313,0 14px 0 #420d0d,0 34px 40px #0005}#pad.go{box-shadow:0 7px 0 #22b84a,0 14px 0 #178535,0 34px 40px #0005}
+.btn{box-shadow:0 5px 0 #a9a9b8}.btn.dark{box-shadow:0 5px 0 #2c2c37}.end .btn,dialog .btn{box-shadow:0 5px 0 #3b3b48}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #a9a9b8}
+
+@media(max-width:860px){
+ .show,.hero .in{grid-template-columns:minmax(0,1fr)}
+ #guard{width:auto;height:min(108vw,560px);margin:-14px -5vw 0}
+}
+@media(max-width:560px){
+ .win{font-size:3.15cqw;width:96cqw;aspect-ratio:auto;display:flex;flex-direction:column;padding:3.4em 1.3em 1.6em;gap:1.2em}
+ .win .face{position:static;width:auto;display:grid;grid-template-columns:5.6em 1fr;column-gap:1.4em;text-align:right;align-content:center}
+ .win .face svg{width:100%;margin:0;grid-row:1/3;transform:translateZ(40px)}.win .face b{align-self:end}
+ .win .work{position:static;min-height:22em}
+ .chip{bottom:auto;top:1.2em;left:-1%;padding:.45em 1em .55em;transform:translateZ(60px)}.chip b{font-size:1.7em}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -138,26 +212,26 @@ dialog .btn{background:var(--ink);color:var(--paper)}
     </div>
     <p class="small">مجاني، لويندوز 10 و11، وبدون تثبيت.</p>
   </div>
-  <svg id="guard" viewBox="0 0 1024 1040" role="button" tabindex="0" aria-label="الدرع. اضغط عليه">
+  <div id="guard" role="button" tabindex="0" aria-label="الدرع. اضغط عليه"><canvas id="hero3" aria-hidden="true"></canvas><div id="tag"></div><svg viewBox="0 0 1024 1040" aria-hidden="true">
     <g id="bob">
       <g id="left"><path fill="#fff" d="M512,60 L560,220 L460,400 L560,560 L470,740 L512,973 C264,900 111,750 111,538 L111,222 Z"/></g>
       <g id="right"><path fill="#fff" d="M512,60 L913,222 L913,538 C913,750 760,900 512,973 L470,740 L560,560 L460,400 L560,220 Z"/><path fill="#dcdce4" d="M913,222 L913,538 C913,750 760,900 512,973 C700,880 800,740 800,538 L800,176 Z"/></g>
       <path id="whole" fill="#fff" d="M430,93 L512,60 L594,93 L594,700 L560,955 L512,973 L464,955 L430,700 Z"/>
       <g id="eyes" fill="#0b0b0f"><g transform="translate(355 470)"><path id="eyeA"/></g><g transform="translate(669 470)"><path id="eyeB"/></g></g>
     </g>
-  </svg>
+  </svg></div>
 </div></section>
 
 <section class="band white" id="menu"><div class="in">
   <h2>لف المنيو وشف وش يسوي كل درع</h2>
-  <p class="lead">اسحب يمين ويسار، أو اضغط الأسهم. كذا بالضبط يلف داخل اللودر. الأرقام هنا للتوضيح.</p>
-  <div class="menu" id="wheel" role="group" aria-label="دروع اللودر"><div class="ring" id="ring"></div>
+  <p class="lead">اسحب يمين ويسار، أو اضغط الأسهم. تحت كل درع نافذته من الداخل، مرسومة بأرقام مثال.</p>
+  <div class="menu" id="wheel" role="group" aria-label="دروع اللودر"><div class="ring" id="ring"><canvas id="ring3" aria-hidden="true"></canvas></div>
    <div class="nav"><button class="go" id="prev" aria-label="الدرع اللي على اليسار"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5 8 12l7 7"/></svg></button><div class="dots" id="dots"></div><button class="go" id="next" aria-label="الدرع اللي على اليمين"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button></div>
-   <div class="show" id="show" aria-live="polite"></div></div>
+   <div class="show" id="show"></div><span class="sr" id="now" aria-live="polite"></span></div>
 </div></section>
 
 <section class="band" id="how"><div class="in how">
-  <div><h2>ملف واحد، وكل شي جوّاه</h2><p style="color:var(--soft);margin-top:14px">ما فيه تثبيت ولا مجلدات تضيع. تفتح اللودر، تختار، وتضغط START.</p></div>
+  <div><h2>ملف واحد، وكل شي جوّاه</h2><p style="color:var(--soft);margin-top:14px">ما فيه تثبيت ولا مجلدات تضيع. تفتح اللودر، تختار، وتضغط START.</p><div class="pile" aria-hidden="true"><div id="pile"></div></div></div>
   <ol>
     <li><b>ادخل الديسكورد ونزّل اللودر</b><span>خذه من عندنا بس. أي نسخة من مكان ثاني لا تفتحها.</span></li>
     <li><b>اختر درعك واضغط <span class="ltr">START</span></b><span>اللودر يصك ويفتح لك البرنامج، فما يصير عندك شيئين مفتوحين.</span></li>
@@ -184,57 +258,215 @@ dialog .btn{background:var(--ink);color:var(--paper)}
   <a class="btn" style="background:var(--ink);color:var(--paper)" href="https://discord.gg/xce" target="_blank" rel="noopener">ادخل الديسكورد</a>
 </div></section>
 </main>
-<footer><span class="ltr">SECRET MENU · XCE</span><span>الأصوات من <a href="https://elevenlabs.io" target="_blank" rel="noopener" class="ltr">elevenlabs.io</a>، وللاستخدام غير التجاري</span><span>فيه شي سري بالصفحة. الدرع يعرفه.</span></footer>
+<footer><span class="ltr">SECRET MENU · XCE</span><span>الأصوات من <a href="https://elevenlabs.io" target="_blank" rel="noopener" class="ltr">elevenlabs.io</a>، وللاستخدام غير التجاري</span><span>فيه شي سري بالصفحة. الدرع الكبير يعرفه.</span></footer>
 
 <dialog id="secret"><div><h2>كسرته! وش سوّيت؟</h2><p>أنت الحين من اللي يعرفون السر: داخل اللودر، اضغط على الدرع خمس مرات بسرعة ويصير فيه نفس الشي.</p><p>وإذا وصلت لهنا، قل بالديسكورد: <b>«الدرع انكسر»</b>، وبنعرف إنك فضولي.</p><button class="btn" id="shut">رجّع الدرع مكانه</button></div></dialog>
 
 <script>
 {
-const $=s=>document.querySelector(s),B='M512,60 L913,222 L913,538 C913,750 760,900 512,973 C264,900 111,750 111,538 L111,222 Z';
-const bar=(n,v,p)=>`<div><div class="row"><span>${n}</span><b class="ltr">${v}</b></div><div class="bar"><i style="width:${p}%"></i></div></div>`;
-const rows=a=>a.map(([x,y,c])=>`<div class="row"><span>${x}</span><b class="ltr" style="color:${c||'inherit'}">${y}</b></div>`).join('');
+// a small WebGL renderer for one thing: the shield. Real thickness, rounded rim, engraved mark. No library.
+const Forge=(canvas,marks,faces)=>{
+ const gl=canvas.getContext('webgl',{alpha:true,antialias:true,premultipliedAlpha:true,powerPreference:'low-power'});
+ if(!gl)return null;
+ // outline, counter-clockwise, centred, y up
+ const pts=[],P=(x,y)=>pts.push([(x-512)/512,(510-y)/512]),cub=(a,b,c,d,n)=>{for(let i=1;i<=n;i++){const t=i/n,u=1-t;P(u*u*u*a[0]+3*u*u*t*b[0]+3*u*t*t*c[0]+t*t*t*d[0],u*u*u*a[1]+3*u*u*t*b[1]+3*u*t*t*c[1]+t*t*t*d[1])}};
+ P(512,60);P(913,222);P(913,538);cub([913,538],[913,750],[760,900],[512,973],18);cub([512,973],[264,900],[111,750],[111,538],18);P(111,222);pts.reverse();
+ const n=pts.length,norm=v=>{const l=Math.hypot(...v)||1;return v.map(x=>x/l)},seg=pts.map((a,i)=>{const b=pts[(i+1)%n];return norm([b[1]-a[1],a[0]-b[0]])});
+ const miter=pts.map((_,i)=>{const a=seg[(i+n-1)%n],b=seg[i],k=1+a[0]*b[0]+a[1]*b[1];return[(a[0]+b[0])/k,(a[1]+b[1])/k]});
+ const soft=(i,j)=>{const a=seg[i],b=seg[(j+n)%n];return a[0]*b[0]+a[1]*b[1]>.93?norm([a[0]+b[0],a[1]+b[1]]):a};
+ const inset=(i,u)=>[pts[i][0]-miter[i][0]*u,pts[i][1]-miter[i][1]*u];
+ const prof=[[0,0,1,0],[0,.085,1,0]];
+ for(let k=1;k<=5;k++){const a=k*Math.PI/10;prof.push([.05*(1-Math.cos(a)),.085+.05*Math.sin(a),Math.cos(a),Math.sin(a)])}
+ const steps=[];for(let k=0;k+1<prof.length;k++)steps.push([prof[k],prof[k+1]]);
+ steps.push([[.05,.135,0,1],[.085,.135,0,1]],[[.085,.135,-.8,.6],[.108,.112,-.8,.6]]);
+ const out=[],put=(p,z,m,side)=>{const l=norm(m);out.push(p[0],p[1],z*side,l[0],l[1],l[2]*side)};
+ for(const side of [1,-1])for(let i=0;i<n;i++){
+  const j=(i+1)%n,na=soft(i,i-1),nb=soft(i,i+1),quad=(a0,b0,b1,a1)=>{for(const v of side>0?[a0,b0,b1,a0,b1,a1]:[a0,b1,b0,a0,a1,b1])put(v[0],v[1],v[2],side)};
+  for(const [p,q] of steps){const v=(c,m,r)=>[inset(c,r[0]),r[1],[m[0]*r[2],m[1]*r[2],r[3]]];quad(v(i,na,p),v(j,nb,p),v(j,nb,q),v(i,na,q))}
+  const A=inset(i,.108),C=inset(j,.108),h=.085,dome=(p,m,s)=>{const k=2*h*s/(m[0]*p[0]+m[1]*p[1]);return[[p[0]*s,p[1]*s],.112+h*(1-s*s),[m[0]*k,m[1]*k,1]]};
+  for(let k=0;k<6;k++){const s=1-k/6,t=1-(k+1)/6;quad(dome(A,na,s),dome(C,nb,s),dome(C,nb,t),dome(A,na,t))}
+ }
+ const count=out.length/6;
+ const vs=`attribute vec3 p,m;uniform mat3 R;uniform vec3 T;uniform vec2 V;uniform float S,F,Y;varying vec3 l,ln,w;
+void main(){l=p;ln=m;vec3 q=R*p*S;q.y*=Y;q+=T;w=q;float k=(F-q.z)/F;float n=(F-700.)/F,f=(F+2600.)/F,b=2./(1./f-1./n);gl_Position=vec4(q.xy/V*2.,(1.-b/f)*k+b,k);}`;
+ const fs=`precision highp float;varying vec3 l,ln,w;uniform mat3 R;uniform sampler2D A;uniform vec2 C,E,eye;uniform vec3 tint;uniform float F,Y,cut,blink,fade,alpha,floorY,glow;
+vec2 at(vec2 u,vec2 c,float e){if(e>.5){u-=eye;u.y=(u.y-.459)/blink+.459;}return (clamp(u,.02,.98)+c)/4.;}
+float zig(float y){float x=mix(512.,560.,clamp((y-60.)/160.,0.,1.));x=mix(x,460.,clamp((y-220.)/180.,0.,1.));x=mix(x,560.,clamp((y-400.)/160.,0.,1.));x=mix(x,470.,clamp((y-560.)/180.,0.,1.));return mix(x,512.,clamp((y-740.)/233.,0.,1.));}
+void main(){
+ vec2 u=vec2(.5+l.x*.5,.498-l.y*.5);
+ if(cut!=0.&&(u.x*1024.-zig(u.y*1024.))*cut<0.)discard;
+ vec3 n=normalize(ln);float m=0.;
+ if(abs(n.z)>.8){bool back=l.z<0.;vec2 c=back?E:C;float e=(back||C==E||C.y>2.5)?1.:0.;
+  m=texture2D(A,at(u,c,e)).r;float d=.006;
+  vec2 g=vec2(texture2D(A,at(u+vec2(d,0.),c,e),1.6).r-texture2D(A,at(u-vec2(d,0.),c,e),1.6).r,texture2D(A,at(u-vec2(0.,d),c,e),1.6).r-texture2D(A,at(u+vec2(0.,d),c,e),1.6).r);
+  n=normalize(n+vec3(g*.95,0.));}
+ vec3 N=R*n;N.y*=Y;vec3 v=normalize(vec3(0.,0.,F)-w);
+ bool inside=!gl_FrontFacing;if(Y<0.)inside=false;if(cut!=0.&&inside)N=-N;
+ vec3 key=normalize(vec3(-.5,.75,.75)),side=normalize(vec3(.95,.05,.18)),r=reflect(-v,N);
+ float dif=max(dot(N,key),0.),fr=pow(1.-max(dot(N,v),0.),3.);
+ float box=smoothstep(.72,.93,dot(r,normalize(vec3(-.42,.6,.68)))),strip=smoothstep(.10,.02,abs(r.x-.62+r.y*.18))*step(0.,r.z+.4);
+ vec3 al=mix(tint*.93,vec3(.036,.036,.05),m);
+ if(cut!=0.&&inside)al=vec3(.2,.2,.24);
+ vec3 c=al*(.52+.62*dif+.22*max(dot(N,side),0.));
+ c+=(box*.13+strip*.11)*mix(1.,1.5,m)+fr*.16+glow*fr;
+ c=mix(vec3(.043,.043,.059),c,fade);
+ float a=alpha;if(Y<0.)a*=clamp(1.+(w.y-floorY)/95.,0.,1.);
+ gl_FragColor=vec4(c*a,a);}`;
+ const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)&&!gl.isContextLost())console.warn(gl.getShaderInfoLog(o));return o};
+ const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);
+ if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return null;
+ gl.useProgram(pr);
+ const U={};for(const k of ['R','T','V','S','F','Y','A','C','E','eye','tint','cut','blink','fade','alpha','floorY','glow'])U[k]=gl.getUniformLocation(pr,k);
+ gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(out),gl.STATIC_DRAW);
+ for(const [k,o] of [['p',0],['m',12]]){const a=gl.getAttribLocation(pr,k);gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,3,gl.FLOAT,false,24,o)}
+ // every mark and face sits in one 4 x 4 sheet: 0-11 the programs, 12-14 the faces
+ const pic=document.createElement('canvas');pic.width=pic.height=2048;const x=pic.getContext('2d');x.fillStyle='#000';x.fillRect(0,0,2048,2048);
+ const cell=(i,d)=>{x.save();x.translate(i%4*512,(i>>2)*512);x.scale(.5,.5);d();x.restore()};x.lineWidth=58;x.lineCap=x.lineJoin='round';x.strokeStyle=x.fillStyle='#fff';
+ marks.forEach((d,i)=>cell(i,()=>d?x.stroke(new Path2D(d)):0));
+ faces.forEach(([a,b],i)=>{const f=()=>{for(const [q,cx] of [[a,355],[b,669]]){x.save();x.translate(cx,470);x.fill(new Path2D(q));x.restore()}};cell(12+i,f);if(!i)marks.forEach((d,k)=>d||cell(k,f))});
+ gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,pic);gl.generateMipmap(gl.TEXTURE_2D);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+ gl.enable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.uniform1i(U.A,0);
+ const F=1200;gl.uniform1f(U.F,F);
+ let w=0,h=0;
+ const turn=(a,b,c)=>{const X=Math.cos(a),x=Math.sin(a),Y=Math.cos(b),y=Math.sin(b),Z=Math.cos(c),z=Math.sin(c);
+  // Rz * Ry * Rx, column by column
+  return[Z*Y,z*Y,-y,Z*y*x-z*X,z*y*x+Z*X,Y*x,Z*y*X+z*x,z*y*X-Z*x,Y*X]};
+ return{F,
+  get lost(){return gl.isContextLost()},
+  size(){const k=Math.min(devicePixelRatio||1,2),a=canvas.clientWidth,b=canvas.clientHeight;if(a!=w||b!=h||canvas.width!=Math.round(a*k)){w=a;h=b;canvas.width=Math.round(a*k);canvas.height=Math.round(b*k);gl.viewport(0,0,canvas.width,canvas.height);gl.uniform2f(U.V,w,h)}return[w,h]},
+  clear(){gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)},
+  draw(o){const c=o.cell||0,flip=o.floor!=null,q=o.tint||[1,1,1.01];
+   gl.uniformMatrix3fv(U.R,false,turn(o.rx||0,o.ry||0,o.rz||0));
+   gl.uniform3f(U.T,o.x||0,flip?2*o.floor-o.y:o.y||0,o.z||0);gl.uniform1f(U.S,o.s);gl.uniform1f(U.Y,flip?-1:1);gl.uniform1f(U.floorY,o.floor||0);
+   gl.uniform2f(U.C,c%4,c>>2);gl.uniform2f(U.E,0,3);gl.uniform2f(U.eye,o.ex||0,o.ey||0);gl.uniform1f(U.blink,o.blink||1);
+   gl.uniform3f(U.tint,q[0],q[1],q[2]);gl.uniform1f(U.cut,o.cut||0);gl.uniform1f(U.fade,o.fade==null?1:o.fade);gl.uniform1f(U.alpha,o.alpha==null?1:o.alpha);gl.uniform1f(U.glow,o.glow||0);
+   if(o.cut)gl.disable(gl.CULL_FACE);else gl.enable(gl.CULL_FACE);gl.frontFace(flip?gl.CW:gl.CCW);
+   gl.drawArrays(gl.TRIANGLES,0,count)}}};
+// what each program's window looks like. Same buttons as the real ones, example numbers.
+const tabs=(a,on=0)=>`<div class="tabs">${a.map((x,i)=>`<span class="${i==on?'on':''}">${x}</span>`).join('')}</div>`;
+const rows=a=>`<div class="rows">${a.map(([x,y,c])=>`<div><span>${x}</span><b class="ltr"${c?` style="color:var(--${c})"`:''}>${y}</b></div>`).join('')}</div>`;
+const nums=a=>`<div class="nums">${a.map(([x,y])=>`<div><b class="ltr">${y}</b><span>${x}</span></div>`).join('')}</div>`;
+const act1=x=>`<div class="act">${x}</div>`;
+const line=(p,c='#39d4e8')=>`<svg class="plot" viewBox="0 0 400 90" preserveAspectRatio="none"><path d="M0,22H400M0,68H400" stroke="#2c2c36" stroke-dasharray="4 5"/><polyline fill="none" stroke="${c}" stroke-width="3" stroke-linejoin="round" vector-effect="non-scaling-stroke" points="${p}"/></svg>`;
+const shapes=[['نقطة','M0,0h.01'],['زائد','M-15,0H15M0,-15V15'],['كروسهير','M-17,0H-7M7,0H17M0,-17V-7M0,7V17'],['دائرة','M-13,0a13,13 0 1 0 26,0a13,13 0 1 0 -26,0'],['دائرة ونقطة','M-13,0a13,13 0 1 0 26,0a13,13 0 1 0 -26,0M0,0h.01']];
+const inks=[['أبيض','#ffffff'],['أحمر','#ff4d4d'],['أخضر','#3dff6e'],['سماوي','#39d4e8'],['أصفر','#ffd23d'],['وردي','#ff4fd8']];
 const apps=[
-{n:'درع النت',t:'نتك بطيء؟ يقول لك وين الخلل بالضبط.',l:['يفحص الراوتر والـDNS وسيرفر لعبتك','درع يمشي على سطح المكتب ويطقطق عليك بصوته','يحسب خساراتك ويطلع لك تقرير كل أسبوع'],d:()=>rows([['الراوتر','2 ms'],['سيرفر اللعبة','48 ms'],['أعصابك','مقطوعة','var(--bad)']])},
-{n:'درع الفيروسات',y:'M450,300 A130,130 0 1 1 449,300 Z M545,525 L680,670',t:'يفحص جهازك بمحرك الحماية اللي في ويندوز.',l:['ملف واحد، أو مجلد، أو الجهاز كله','يوريك اسم الفيروس ومكانه','يحذف المصاب بعد ما يتأكد منك'],d:()=>`<span class="big">نظيف ✓</span><span>ما لقى شي. جرّب تفتح ملفات أقل من ناس ما تعرفهم.</span>`},
-{n:'درع الحماية',y:'M330,500 L460,640 L700,370',t:'أحد طفّى حماية ويندوز؟ يرجّعها كاملة.',l:['يفحص كل طبقة بدون ما يغيّر شي','يرجّع الخدمات والجدار الناري والإعدادات','يعلّمك وش بقي ناقص بصراحة'],d:()=>rows([['الحماية اللحظية','شغالة ✓'],['الجدار الناري','شغال ✓'],['SmartScreen','ناقص','var(--bad)']])},
-{n:'درع السرعة',y:'M560,290 L400,530 L620,500 L470,720',t:'يوريك مين ياكل جهازك، وينظّف وراه.',l:['أكثر البرامج أكلًا للرام، وتسكّرها بزر','ينظّف الملفات المؤقتة القديمة','يوقف البرامج اللي تشتغل مع الويندوز'],d:()=>bar('الرام','19.2 / 32 GB',60)+bar('المعالج','23 %',23)},
-{n:'درع الحرارة',y:'M512,300 L512,590 M512,650 m-62,0 a62,62 0 1 0 124,0 a62,62 0 1 0 -124,0',t:'كرت الشاشة سخن؟ الدرع يعرق قبلك.',l:['حرارة الكرت واستهلاكه ومراوحه','رسم لآخر ثلاث دقايق','شاشة صغيرة فوق اللعبة'],d:()=>`<div class="row"><span class="big ltr">67°C</span><span>عادي، كمّل لعب</span></div><svg viewBox="0 0 400 70"><polyline fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round" points="0,58 40,54 80,56 120,40 160,36 200,30 240,33 280,22 320,25 360,18 400,20"/></svg>`},
-{n:'درع اللقطات',y:'M420,340 L680,500 L420,660 Z',t:'فزت؟ احفظها قبل ما يقولون كذاب.',l:['زر واحد يحفظ آخر 30 ثانية','يستخدم مسجّل ويندوز نفسه، بدون برامج زيادة','تشغّل اللقطة وتسمّيها وتحذفها من مكان واحد'],d:()=>`<div class="row"><kbd>F8</kbd><span>انحفظت آخر 30 ثانية</span></div><div class="bar"><i style="width:100%"></i></div>`},
-{n:'درع الألعاب',y:'M340,500 L500,500 M420,420 L420,580 M620,450 L620,452 M700,550 L700,552',t:'كل ألعابك بمكان واحد، ومعها فضيحة ساعاتك.',l:['يقرأ مكتبة ستيم بالصور والساعات','تضيف أي لعبة من برّا ستيم','ترتّبها بآخر لعب أو بالأكثر'],d:()=>rows([['هالأسبوعين','41 ساعة'],['نومك هالأسبوعين','ما نبي نتكلم','var(--warn)']])},
-{n:'درع التحميل',y:'M512,300 L512,560 M400,460 L512,570 L624,460 M350,680 L674,680',t:'مجلد التنزيلات حقك فوضى. خلّه عليه.',l:['يرتّب الملفات حسب نوعها','يطلّع المكرر ويرسله للسلة','زر واحد يرجّع كل شي مكانه'],d:()=>bar('برامج','14',70)+bar('صور','9',45)+bar('مضغوطات','6',30)},
-{n:'درع التركيز',y:'M512,300 L512,420 M512,580 L512,700 M312,500 L432,500 M592,500 L712,500',t:'كروسهير بنص الشاشة، على كيفك.',l:['خمسة أشكال وستة ألوان','تتحكم بالحجم والسماكة والشفافية','ما يلمس اللعبة، نافذة شفافة فوقها'],d:()=>`<svg viewBox="0 0 400 110"><rect width="200" height="110" fill="#e6e6ec"/><rect x="200" width="200" height="110" fill="#0b0b0f"/><path d="M200,20V46M200,64V90M165,55H191M209,55H235" stroke="#0b0b0f" stroke-width="9"/><path d="M200,21V45M200,65V89M166,55H190M210,55H234" stroke="#3dff6e" stroke-width="5"/></svg>`},
-{n:'درع النوم',y:'M600,330 A190,190 0 1 0 690,620 A160,160 0 0 1 600,330 Z',t:'تقول «آخر قيم» من الساعة 2؟ هذا لك.',l:['يطفّي الجهاز بالوقت اللي تختاره','ينبهك قبلها، ويهزّئك إذا مدّدت','يحفظ متى نمت آخر أسبوع'],d:()=>`<div class="row"><span class="big ltr">04:59</span><span>باقي. ودّع أخوياك.</span></div>`},
-{n:'درع الريأكشن',y:'M512,520 m-170,0 a170,170 0 1 0 340,0 a170,170 0 1 0 -340,0 M512,520 L590,430',t:'يقيس يدك، ويقول الحقيقة حتى لو توجع.',l:['ردة الفعل، وسرعة الضغط، والتصويب','يحفظ أفضل أرقامك','يوريك إذا تحسّنت أو خربت'],d:()=>rows([['ردة الفعل','212 ms'],['ضغطات بالثانية','8.4'],['التصويب','610 ms']])},
-{n:'درع الملاحظات',y:'M360,370 L664,370 M360,500 L664,500 M360,630 L540,630',t:'اكتب كود الروم بدون ما تطلع من اللعبة.',l:['زر يفتح لك ملاحظة سريعة','تثبّت المهم فوق اللعبة','يرجّع لك اللي حذفته بالغلط'],d:()=>`<div class="row"><kbd>Ctrl + Alt + N</kbd></div><b>روم الأخويا: 4821</b><span class="soft">لا تنسى تسوي سيف هالمرة</span>`}];
+{n:'درع النت',t:'نتك بطيء؟ يقول لك وين الخلل بالضبط.',s:['نتك سليم','يعني الخسارة منك أنت'],c:['48 ms','البنق الحين'],
+ l:[['يفحص الطريق كله','الكيبل، الراوتر، الـDNS، والإنترنت لين سيرفر لعبتك.'],['كل خطأ معه حله','يعطيك رقم الخطأ، ووش تسوي بالضبط.'],['شخصية على سطح المكتب','درع يمشي ويلبس شماغ وخوذة، ويطقطق عليك بصوته.'],['وضع اللعب','يسكّر البرامج اللي تختارها قبل ما تدخل القيم.'],['عدّاد الفضايح','يحسب خساراتك ولاقك، ويطلع تقرير كل أسبوع.'],['حارس السهر','من 2 إلى 5 الفجر يقول لك نم.']],
+ d:()=>act1('افحص النت')+rows([['الراوتر','2 ms ✓'],['الـDNS','14 ms ✓'],['الإنترنت','21 ms ✓'],['آخر لعبة','48 ms ✓']])+tabs(['وضع اللعب','سولف معه','فضايحك'],-1)},
+{n:'درع الفيروسات',y:'M450,300 A130,130 0 1 1 449,300 Z M545,525 L680,670',t:'يفحص جهازك بمحرك الحماية اللي في ويندوز.',s:['نظيف ✓','ما لقيت ولا فيروس'],c:['0','ملفات مصابة'],
+ l:[['أربع أنواع فحص','سريع، شامل، ملف واحد، أو مجلد.'],['يوريك المصاب','اسم الفيروس ومكان الملف بالضبط.'],['يحذف بعد إذنك','ما يلمس شي قبل ما يتأكد منك.'],['محرك ويندوز نفسه','نفس اللي يحمي جهازك، بدون برنامج حماية ثاني.'],['وقّفه متى ما تبي','زر واحد يوقف الفحص.']],
+ d:()=>`<h4>وش تبي أفحص؟</h4><div class="grid2">${['فحص سريع','افحص ملف','افحص مجلد','فحص شامل'].map((x,i)=>`<span class="tile${i?'':' on'}">${x}</span>`).join('')}</div><h4>النتيجة</h4>`+rows([['ما طلع ولا شي مصاب','✓']])},
+{n:'درع الحماية',y:'M330,500 L460,640 L700,370',t:'أحد طفّى حماية ويندوز؟ يرجّعها كاملة.',s:['الحماية رجعت','باقي شي واحد'],c:['5 / 6','طبقات شغالة'],
+ l:[['يفحص كل طبقة','يمر على حماية ويندوز طبقة طبقة، ويوريك حالتها.'],['فحص بدون تعديل','تبي تشوف بس؟ ما يغيّر ولا شي.'],['يرجّع اللي انطفى','الخدمات والجدار الناري والإعدادات.'],['صريح معك','إذا بقي شي ناقص يقول لك وش هو.'],['زر لإعدادات ويندوز','يفتح لك Windows Security على طول.']],
+ d:()=>act1('رجّع الحماية كاملة')+tabs(['افحص بس','افتح Windows Security'],-1)+rows([['الحماية اللحظية','شغالة ✓'],['الجدار الناري','شغال ✓'],['الخدمات','شغالة ✓'],['SmartScreen','ناقص','warn']])},
+{n:'درع السرعة',y:'M560,290 L400,530 L620,500 L470,720',t:'يوريك مين ياكل جهازك، وينظّف وراه.',s:['المعالج 23%','الرام 19.2 / 32 GB'],c:['1.8 GB','ينتظر التنظيف'],
+ l:[['مين ياكل الرام؟','أكثر البرامج أكلًا بالترتيب، وتسكّرها بزر.'],['تنظيف آمن','يحذف المؤقت اللي ما تغيّر من يومين، ويترك المستخدم.'],['يفضّي السلة','ويقول لك كم رجع لك من المساحة.'],['بداية التشغيل','يوقف اللي يفتح مع الويندوز، والبرنامج نفسه ما ينحذف.']],
+ d:()=>tabs(['الذاكرة','التنظيف','بداية التشغيل'])+rows([['المتصفح ×14','1.6 GB'],['برنامج السوالف ×6','1.5 GB'],['اللعبة','1.2 GB'],['متجر الألعاب ×5','864 MB'],['برنامج نسيته مفتوح','570 MB','warn']])},
+{n:'درع الحرارة',k:'heat',y:'M512,300 L512,590 M512,650 m-62,0 a62,62 0 1 0 124,0 a62,62 0 1 0 -124,0',t:'كرت الشاشة سخن؟ الدرع يعرق قبلك.',s:['67°','الأمور هادئة'],c:['132 W','طاقة الكرت'],
+ l:[['حرارة الكرت لحظة بلحظة','مع أعلى حرارة وصلها من يوم شغّلته.'],['كل أرقام الكرت','الطاقة والتحميل والمراوح وذاكرة الكرت.'],['رسم لآخر 3 دقايق','تشوف متى بدا يسخن.'],['شاشة صغيرة فوق اللعبة','تختار لها أي زاوية من الأربع.'],['الدرع يتلوّن','أصفر إذا سخن، وأحمر إذا ولّع. جرّبه من هنا.']],
+ d:()=>`<div class="heat"><b class="ltr" id="deg">67°</b><label>سخّن الكرت بنفسك<input type="range" id="hot" min="40" max="95" value="67" aria-label="حرارة الكرت التجريبية"></label></div>`+nums([['المراوح','46 %'],['التحميل','54 %'],['المعالج','70 %']])+`<div class="box">${line('0,60 40,54 80,56 120,44 160,42 200,36 240,40 280,30 320,33 360,27 400,30')}<small>آخر 3 دقايق</small></div>`},
+{n:'درع اللقطات',y:'M420,340 L680,500 L420,660 Z',t:'فزت؟ احفظها قبل ما يقولون كذاب.',s:['انحفظت!','آخر 30 ثانية'],c:['F8','زر الحفظ'],
+ l:[['زر واحد وخلاص','يحفظ آخر 15 أو 30 أو 60 ثانية، بعد ما تصير.'],['مسجّل ويندوز نفسه','ما تحتاج برنامج تسجيل ثاني.'],['تختار الزر','F8 أو F9 أو F10، ويشتغل حتى لو البرنامج مصغّر.'],['مكتبة لقطاتك','تشغّلها وتسمّيها وتحذفها من مكان واحد.'],['تطفّيه متى ما تبي','لأنه ياخذ شوي من كرت الشاشة وقت اللعب.']],
+ d:()=>`<h4>مدة اللقطة</h4>${tabs(['15 ثانية','30 ثانية','60 ثانية'],1)}<h4>مفتاح الحفظ</h4>${tabs(['F8','F9','F10'])}`+rows([['فوز بآخر ثانية','0:30'],['ضربة حظ (قول مهارة)','0:30']])},
+{n:'درع الألعاب',y:'M340,500 L500,500 M420,420 L420,580 M620,450 L620,452 M700,550 L700,552',t:'كل ألعابك بمكان واحد، ومعها فضيحة ساعاتك.',s:['جاهز','اختر لعبة ونبدأ'],c:['41 h','آخر أسبوعين'],
+ l:[['يقرأ مكتبة ستيم','بالصور والساعات، بدون ما تسجّل دخول.'],['تضيف ألعاب من برّا','أي لعبة أو اختصار على جهازك.'],['ثلاث ترتيبات','آخر لعب، الأكثر ساعات، أو بالاسم.'],['يفضح آخر أسبوعين','«النوم صار اختياري». هو يقولها، مو أنا.']],
+ d:()=>tabs(['آخر لعب','الأكثر ساعات','بالاسم','ضيف لعبة'])+`<div class="covers">${[['لعبة قتال','M30,86L58,30L86,86Z','320 h'],['لعبة سباق','M22,70C40,20 78,96 96,46','96 h'],['لعبة رعب','M58,24A32,32 0 1 0 90,72A26,26 0 0 1 58,24Z','0.2 h']].map(([a,b,c])=>`<div><svg viewBox="0 0 118 118"><path d="${b}" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/></svg><b>${a}</b><span class="ltr">${c}</span></div>`).join('')}</div>`},
+{n:'درع التحميل',y:'M512,300 L512,560 M400,460 L512,570 L624,460 M350,680 L674,680',t:'مجلد التنزيلات حقك فوضى. خلّه عليه.',s:['29 ملف','تنتظر الترتيب'],c:['رجّعهم','إذا غيّرت رايك'],
+ l:[['يرتّب حسب النوع','صور، مستندات، برامج، ومضغوطات، كل واحد بمجلده.'],['يطلّع المكرر','يقارن الملفات نفسها، مو أسماءها بس.'],['المكرر يروح للسلة','ما ينحذف نهائي، تقدر ترجّعه.'],['زر «رجّعهم»','كل ملف يرجع مكانه القديم.'],['ما يلمس الخطير','مجلدات ويندوز وبرامجك ممنوعة عليه.']],
+ d:()=>tabs(['الترتيب','المكرر'])+rows([['برامج','14'],['صور','9'],['مضغوطات','6']])+act1('رتّب')},
+{n:'درع التركيز',k:'aim',y:'M512,300 L512,420 M512,580 L512,700 M312,500 L432,500 M592,500 L712,500',t:'كروسهير بنص الشاشة، على كيفك.',s:['الكروسهير شغّال','F7 يطفّيه'],c:['F7','تشغيل وإيقاف'],
+ l:[['خمسة أشكال وستة ألوان','جرّبها من النافذة هذي، تشتغل فعلًا.'],['كل شي ينضبط','الحجم والسماكة والشفافية، وتحريكه بالبكسل.'],['ما يلمس اللعبة','نافذة شفافة فوقها، ولا يعدّل ملفاتها.'],['خط أسود خفيف حوله','عشان يبان على أي خلفية.'],['انتبه','بعض البطولات تمنعه، شيّك على قوانين لعبتك.']],
+ d:()=>`<div class="aim"><svg viewBox="-100 -45 200 90"><path d="M-100,-45H0V45H-100Z" fill="#dcdce6"/><path d="M0,-45H100V45H0Z" fill="#0b0b0f"/><g fill="none" stroke-linecap="round"><path class="xh" transform="translate(-50 0)" stroke-width="4"/><path class="xh" transform="translate(50 0)" stroke-width="4"/></g></svg></div><div class="tabs" id="shapes">${shapes.map((s,i)=>`<button data-i="${i}" aria-label="${s[0]}"><svg viewBox="-24 -24 48 48"><path d="${s[1]}" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg></button>`).join('')}</div><div class="tabs" id="inks">${inks.map((c,i)=>`<button data-i="${i}" aria-label="${c[0]}"><i style="background:${c[1]}"></i></button>`).join('')}</div>`},
+{n:'درع النوم',y:'M600,330 A190,190 0 1 0 690,620 A160,160 0 0 1 600,330 Z',t:'تقول «آخر قيم» من الساعة 2؟ هذا لك.',s:['المؤقت شغّال','لا تنام قبله'],c:['+10','دقايق تمديد'],
+ l:[['مؤقت أو ساعة محددة','15 دقيقة إلى ساعتين، أو وقت مثل 23:00.'],['ثلاث نهايات','إطفاء، سكون، أو قفل الشاشة بس.'],['ينبهك قبلها','عند 10 دقايق وعند 5: «قم اغسل وجهك».'],['تمدّد إذا القيم طوّل','10 دقايق، ويهزّئك عليها.'],['آخر الليالي','يحفظ متى نمت، عشان تنصدم.']],
+ d:()=>`<div class="clock ltr" id="clock">00:29:59</div>`+tabs(['15 دقيقة','30 دقيقة','60 دقيقة','120 دقيقة'],1)+tabs(['إطفاء','سكون','قفل الشاشة'])+rows([['أمس','03:12','warn']])},
+{n:'درع الريأكشن',y:'M512,520 m-170,0 a170,170 0 1 0 340,0 a170,170 0 1 0 -340,0 M512,520 L590,430',t:'يقيس يدك، ويقول الحقيقة حتى لو توجع.',s:['ردة الفعل','حلو، باقي شوي للبرق'],c:['212 ms','أفضل رقم'],
+ l:[['ردة الفعل','خمس جولات، والضغطة البدري ما تنحسب.'],['سرعة الضغط','كم ضغطة تسوي في خمس ثواني.'],['التصويب','عشرين هدف، والضغطة برّا تنحسب عليك.'],['أفضل رقم وآخر رقم','ينحفظون بجهازك، وتشوف إذا تحسّنت.']],
+ d:()=>tabs(['ردة الفعل','سرعة الضغط','التصويب'])+`<div class="green">الحين!</div>`+rows([['ردة الفعل','212 ms'],['ضغطات بالثانية','8.4'],['التصويب','610 ms']])},
+{n:'درع الملاحظات',y:'M360,370 L664,370 M360,500 L664,500 M360,630 L540,630',t:'اكتب كود الروم بدون ما تطلع من اللعبة.',s:['ملاحظاتك جاهزة','وحدة مثبّتة'],c:['Ctrl+Alt+N','ملاحظة سريعة'],
+ l:[['زر من أي مكان','يفتح لك ملاحظة سريعة وأنت داخل اللعبة.'],['تثبّت المهم','يبقى ظاهر فوق اللعبة لين تفكّه.'],['بحث ونسخ','تلقاها بكلمة، وتنسخها بضغطة.'],['يرجّع المحذوف','حذفتها بالغلط؟ ترجع مكانها.'],['على جهازك بس','ومو مشفّرة، فلا تحط فيها كلمات سر.']],
+ d:()=>`<div class="write"><span>اكتب ملاحظتك...</span><b>ضيف</b></div>`+rows([['روم الأخويا','4821'],['لا تنسى تسوي سيف','مثبّتة'],['دور مين يجيب العشا','مو أنا']])+tabs(['رجّع المحذوف'],-1)}];
+const $=s=>document.querySelector(s),B='M512,60 L913,222 L913,538 C913,750 760,900 512,973 C264,900 111,750 111,538 L111,222 Z';
 document.querySelectorAll('.count').forEach(e=>e.textContent=apps.length);
-// the ring: one shield in front, the others beside it, like in the loader
-const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,ring=$('#ring'),show=$('#show'),N=apps.length,wrap=i=>((i%N)+N)%N;
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,ring=$('#ring'),show=$('#show'),N=apps.length,wrap=i=>((i%N)+N)%N,lim=(v,a,b)=>Math.max(a,Math.min(b,v)),TAU=Math.PI*2;
 const eyes='M275,384 L470,469 L434,554 L238,469 Z M749,384 L554,469 L590,554 L786,469 Z';
-const card=a=>`<header><h3>${a.n}</h3><p>${a.t}</p></header><ul>${a.l.map(x=>`<li>${x}</li>`).join('')}</ul><div class="demo">${a.d()}</div>`;
-ring.innerHTML=apps.map((a,i)=>`<svg data-i="${i}" viewBox="60 40 904 960" aria-hidden="true"><g class="turn"><path fill="#fff" d="${B}"/><path class="mark" d="${a.y||eyes}" ${a.y?'fill="none" stroke="#0b0b0f" stroke-width="58" stroke-linecap="round" stroke-linejoin="round"':'fill="#0b0b0f"'}/><path class="eyes" d="${eyes}" fill="#0b0b0f" visibility="hidden"/></g></svg>`).join('');
+const arc='M-110,50 Q0,-150 110,50 L62,72 Q0,-46 -62,72 Z',looks={calm:['M-80,-85 L116,0 L80,85 L-116,0 Z','M80,-85 L-116,0 L-80,85 L116,0 Z'],happy:[arc,arc],wink:['M-80,-85 L116,0 L80,85 L-116,0 Z',arc]};
+const forge=id=>{try{return Forge($(id),apps.map(a=>a.y),Object.values(looks))}catch{return null}};
+const big3=forge('#hero3'),ring3=big3&&forge('#ring3');let gl=!!(big3&&ring3);
+// the graphics card let go: carry on with the flat drawings
+for(const c of ['#hero3','#ring3'])$(c).addEventListener('webglcontextlost',()=>{if(!gl)return;gl=false;document.documentElement.classList.remove('gl');place()});
+document.documentElement.classList.toggle('gl',gl);
+// draws only while it is on the screen
+const alive=(el,paint)=>{let on=0,id=0,was=0;const f=t=>{id=0;const dt=Math.min(.05,(t-was)/1000);was=t;paint(dt,t/1000);if(on&&!calm)id=requestAnimationFrame(f)};
+ new IntersectionObserver(x=>{on=x[x.length-1].isIntersecting;if(on&&!id){was=performance.now();id=requestAnimationFrame(f)}}).observe(el);
+ return()=>{if(on&&!id){was=performance.now();id=requestAnimationFrame(f)}}};
+const cellOf=i=>apps[i].y?i:12;
+
+/* ---- the ring ---- */
+const shield=(a,extra='')=>`<path fill="currentColor" d="${B}"/><path class="mark" d="${a.y||eyes}" ${a.y?'fill="none" stroke="#0b0b0f" stroke-width="58" stroke-linecap="round" stroke-linejoin="round"':'fill="#0b0b0f"'}/>${extra}`;
+const card=a=>`<header><h3>${a.n}</h3><p>${a.t}</p></header>
+<div class="scene"><div class="win" id="win"><div class="under"></div><div class="plate b"></div><div class="plate c"></div><div class="plate"></div>
+<div class="top"><span>${a.n}</span><i></i></div>
+<div class="face"><svg viewBox="100 50 824 933" fill="#fff" aria-hidden="true"><path id="skin" d="${B}"/><path fill="#0b0b0f" d="${eyes}"/></svg><b id="say">${a.s[0]}</b><span id="sub">${a.s[1]}</span></div>
+<div class="work">${a.d()}</div><div class="chip"><b class="ltr">${a.c[0]}</b>${a.c[1]}</div></div></div>
+<ul>${a.l.map(([x,y])=>`<li><b>${x}</b><span>${y}</span></li>`).join('')}</ul>`;
+ring.insertAdjacentHTML('beforeend',apps.map((a,i)=>`<svg data-i="${i}" viewBox="60 40 904 960" aria-hidden="true"><g class="turn" color="#fff">${shield(a,`<path class="eyes" d="${eyes}" fill="#0b0b0f" visibility="hidden"/>`)}</g></svg>`).join(''));
 $('#dots').innerHTML=apps.map((a,i)=>`<button data-i="${i}" aria-label="${a.n}"><i></i></button>`).join('');
-const S=[...ring.children],dots=[...$('#dots').children];
-let pos=0,speed=0,target=0,spread=1,run=0,last=0,visit=0;
+const S=[...ring.querySelectorAll('svg')],dots=[...$('#dots').children],G=apps.map(()=>({x:0,k:0,d:9,a:0,spin:0,act:9})),mouse={x:0,y:0,sx:0,sy:0};
+let pos=0,speed=0,target=0,spread=1,run=0,last=0,visit=0,wake=()=>{};
 // every card gets the height of the tallest, so the page below never jumps
-const level=()=>{show.style.minHeight='';const was=show.innerHTML;let h=0;for(const a of apps){show.innerHTML=card(a);h=Math.max(h,show.offsetHeight)}show.innerHTML=was;show.style.minHeight=h+'px'};
+const level=()=>{show.style.minHeight='';let h=0;const box=show.cloneNode(false);box.removeAttribute('id');box.style.cssText=`position:absolute;visibility:hidden;width:${show.offsetWidth}px`;show.after(box);for(const a of apps){box.innerHTML=card(a);h=Math.max(h,box.offsetHeight)}box.remove();show.style.minHeight=h+'px'};
 const place=()=>{
- const w=ring.clientWidth,big=Math.min(1,ring.clientHeight/360,w/560+.12),R=Math.max(Math.min(w*.4,460),big*340),open=1-(1-spread)**3;
- S.forEach((s,i)=>{let d=(i-pos)%N;if(d>N/2)d-=N;if(d<-N/2)d+=N;
-  const a=Math.max(-1.5,Math.min(1.5,d*.62)),z=Math.cos(a),k=big*(.19+.81*z**4);
-  let o=Math.max(0,Math.min(1,(2.7-Math.abs(d))/.6))*(.16+.84*z**2.4);if(Math.abs(d)>.5)o*=open;
+ const w=ring.clientWidth,big=Math.min(1,ring.clientHeight/360,w/560+.12),R=Math.max(Math.min(w*.4,460),big*340),open=1-(1-spread)**3,X=Math.min(208,w*.3);
+ S.forEach((s,i)=>{let d=(i-pos)%N;if(d>N/2)d-=N;if(d<-N/2)d+=N;const m=Math.abs(d);
+  if(gl){
+   const g=G[i],k=1/(1+.27*m**1.35),sx=X*d*(1.2-.1*m)*open;
+   g.d=d;g.k=k;g.x=sx/k;g.z=1200*(1-1/k);g.big=big;g.a=lim((2.95-m)/.7,0,1)*(m>.5?open:1);
+   s.style.transform=`translate(${sx}px,-14px) scale(${big*k*(1-.12*Math.min(m,2))},${big*k})`;s.style.visibility=g.a<.05?'hidden':'visible';s.style.zIndex=Math.round(100-m*10);return}
+  const a=lim(d*.62,-1.5,1.5),z=Math.cos(a),k=big*(.19+.81*z**4);
+  let o=lim((2.7-m)/.6,0,1)*(.16+.84*z**2.4);if(m>.5)o*=open;
   s.style.transform=`translate(${Math.sin(a)*R*open}px,${-(1-z)*16}px) scale(${k*(.3+.7*z)},${k})`;
-  s.style.opacity=o;s.style.visibility=o<.01?'hidden':'visible';s.style.zIndex=Math.round(z*1000)})};
-const pick=way=>{const i=wrap(target);visit++;show.innerHTML=card(apps[i]);dots.forEach((b,k)=>b.setAttribute('aria-current',k==i));
+  s.style.opacity=o;s.style.visibility=o<.01?'hidden':'visible';s.style.zIndex=Math.round(z*1000)});
+ if(gl)wake()};
+// each program has its own small move when it lands: t runs 0 to 1
+const wave=(t,n)=>Math.sin(t*TAU*n)*(1-t),hop=t=>Math.abs(Math.sin(t*Math.PI*3))*(1-t)**1.6,ease=t=>t*t*(3-2*t);
+const acts=[t=>({blink:1-.93*Math.max(0,Math.sin(t*TAU*2))**6}),t=>({rx:.4*Math.sin(t*TAU)*Math.sin(t*Math.PI),ry:.55*Math.sin(t*TAU+1.5)*Math.sin(t*Math.PI)}),t=>({s:1+.16*wave(t,1.5)}),t=>({y:44*hop(t),rz:.12*wave(t,4)}),t=>({rz:.1*wave(t,6),rx:.12*wave(t,5)}),t=>({ry:1*Math.sin(t*Math.PI*2)*(1-t)}),t=>({rz:.32*wave(t,2.5)}),t=>({y:60*hop(t)}),t=>({rz:ease(t)*TAU,s:1-.18*Math.sin(t*Math.PI)}),t=>({rz:.3*wave(t,1.5),rx:.15*wave(t,1)}),t=>({ry:ease(t)*TAU}),t=>({rx:.4*wave(t,2.5)})];
+const long=[1.2,1.5,.9,.8,1,1.1,1.1,1.1,1,1.8,.9,1.1];
+const paintRing=(dt,t)=>{
+ if(!gl)return;const [w,h]=ring3.size();if(!w)return;ring3.clear();
+ mouse.sx+=(mouse.x-mouse.sx)*Math.min(1,dt*7);mouse.sy+=(mouse.y-mouse.sy)*Math.min(1,dt*7);
+ const list=G.map((g,i)=>[g,i]).filter(([g])=>g.a>.01).sort((a,b)=>Math.abs(b[0].d)-Math.abs(a[0].d));
+ const mk=([g,i])=>{const front=1-Math.min(1,Math.abs(g.d)),U=158*(g.big||1);let m={};
+  if(g.act<long[i]){g.act+=dt;m=acts[i](Math.min(1,g.act/long[i]))}
+  if(g.spinning){g.spin+=dt;}
+  const sp=g.spinning?(g.spin<.55?ease(g.spin/.55)*Math.PI:g.spin<1.7?Math.PI:g.spin<2.25?Math.PI*(1+ease((g.spin-1.7)/.55)):0):0;if(g.spinning&&g.spin>=2.25)g.spinning=0;
+  const idle=calm?0:Math.sin(t*1.1+i)*.05;
+  return{x:g.x,y:31+(m.y||0)*(g.big||1)+(calm?0:Math.sin(t*1.4+i*2)*3),z:g.z,s:U*(m.s||1),rx:-.02+(m.rx||0)+mouse.sy*.28*front+idle*.5,ry:-.68*Math.tanh(g.d*1.15)-speed*.09+(m.ry||0)+sp+mouse.sx*.42*front+idle,rz:m.rz||0,blink:m.blink||1,cell:cellOf(i),fade:lim(1.04-Math.abs(g.d)*.29,.2,1),alpha:g.a,glow:front*.1}};
+ const items=list.map(mk),floor=31-158*(G[0].big||1)*.93-6;
+ for(const o of items)ring3.draw({...o,floor,alpha:o.alpha*.3});
+ for(const o of items)ring3.draw(o)};
+const tune=i=>{ // the windows you can really play with
+ const a=apps[i];
+ if(a.k=='heat'){const f=()=>{const v=+$('#hot').value,c=v>=85?'#ff4d4d':v>=74?'#ffb830':'#fff';$('#deg').textContent=$('#say').textContent=v+'°';$('#deg').style.color=c;$('#skin').style.fill=c;$('#sub').textContent=v>=90?'بيض وتطبخه عليه':v>=85?'نار! خفّف شوي':v>=74?'بدا يسخن':'الأمور هادئة'};$('#hot').oninput=f}
+ if(a.k=='aim'){let s=2,c=2;const f=()=>{show.querySelectorAll('.xh').forEach(x=>{x.setAttribute('d',shapes[s][1]);x.setAttribute('stroke',inks[c][1]);x.style.filter='drop-shadow(0 0 1px #000)'});$('#shapes').querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-pressed',k==s));$('#inks').querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-pressed',k==c))};
+  $('#shapes').onclick=e=>{const b=e.target.closest('button');if(b){s=+b.dataset.i;f()}};$('#inks').onclick=e=>{const b=e.target.closest('button');if(b){c=+b.dataset.i;f()}};f()}
+ show.querySelectorAll('.work>*').forEach((e,k)=>e.style.setProperty('--i',k))};
+const pick=way=>{const i=wrap(target);visit++;show.innerHTML=card(apps[i]);tune(i);tilt();if(way)$('#now').textContent=apps[i].n+'. '+apps[i].t;dots.forEach((b,k)=>b.setAttribute('aria-current',k==i));
  if(calm||!way)return;
- show.animate([{opacity:0,transform:`translateX(${way*60}px)`},{opacity:1,transform:'none'}],{duration:420,easing:'cubic-bezier(.2,.8,.3,1)'});
- if(apps[i].y){const m=S[i].querySelector('.mark');m.setAttribute('pathLength',1);m.animate([{strokeDasharray:'1 2',strokeDashoffset:1},{strokeDasharray:'1 2',strokeDashoffset:0}],{duration:560,delay:110,fill:'backwards',easing:'ease-in-out'}).onfinish=()=>m.removeAttribute('pathLength')}};
-const mv=(x,y=0)=>`translate(${x}px,${y}px)`,ro=a=>`rotate(${a}deg)`,sc=(x,y=x)=>`scale(${x},${y})`;
-const acts=[[700,sc(1),sc(1,.1),sc(1),sc(1,.1),sc(1)],[1300,mv(0),mv(90,-50),mv(70,60),mv(-80,50),mv(-60,-50),mv(0)],[700,sc(1),sc(.7),sc(1.35),sc(.95),sc(1)],[620,mv(0),mv(0,-60),mv(0,40),mv(0,-14),mv(0)],[900,mv(0),mv(16),mv(-16),mv(18),mv(-18),mv(14),mv(-8),mv(0)],[760,mv(0),mv(-60),mv(110),mv(0)],[1000,ro(0),ro(-20),ro(20),ro(-14),ro(12),ro(0)],[950,mv(0),mv(0,-120),mv(0),mv(0,-46),mv(0),mv(0,-12),mv(0)],[900,'rotate(0deg) scale(1)','rotate(45deg) scale(1.4)','rotate(90deg) scale(.8)','rotate(90deg) scale(1)'],[1500,ro(0),ro(-22),ro(18),ro(-10),ro(0)],[900,ro(0),ro(380),ro(354),ro(360)],[900,mv(0),mv(40),mv(-40),mv(26),mv(-12),mv(0)]];
-const act=i=>{const [ms,...k]=acts[i];S[i].querySelector('.mark').animate(k.map(transform=>({transform,easing:'ease-in-out'})),ms)};
-const landed=()=>{const mine=visit,i=wrap(target);if(!calm)setTimeout(()=>{if(mine==visit&&!run)act(i)},apps[i].y?420:150)};
+ const o={duration:520,easing:'cubic-bezier(.2,.8,.3,1)'};
+ show.querySelector('header').animate([{opacity:0,transform:`translateX(${way*50}px)`},{opacity:1,transform:'none'}],o);
+ show.querySelector('ul').animate([{opacity:0},{opacity:1}],o);
+ $('#win').animate([{transform:`translateX(${way*16}%) translateZ(-260px) rotateX(10deg) rotateY(${way*62}deg)`},{transform:`rotateX(${view.x}deg) rotateY(${view.y}deg)`}],{duration:680,easing:'cubic-bezier(.2,.85,.25,1.08)'});
+ if(!gl&&apps[i].y){const m=S[i].querySelector('.mark');m.setAttribute('pathLength',1);m.animate([{strokeDasharray:'1 2',strokeDashoffset:1},{strokeDasharray:'1 2',strokeDashoffset:0}],{duration:560,delay:110,fill:'backwards',easing:'ease-in-out'}).onfinish=()=>m.removeAttribute('pathLength')}};
+// the window leans towards the pointer
+const view={x:7,y:-15},tilt=()=>{const w=$('#win');if(w){w.style.setProperty('--rx',view.x+'deg');w.style.setProperty('--ry',view.y+'deg')}};
+if(!calm)show.addEventListener('pointermove',e=>{if(e.pointerType=='touch')return;const r=show.getBoundingClientRect();view.x=7-((e.clientY-r.top)/r.height-.5)*16;view.y=-15+((e.clientX-r.left)/r.width-.5)*30;tilt()});
+const landed=()=>{const mine=visit,i=wrap(target);if(!calm)setTimeout(()=>{if(mine==visit&&!run)G[i].act=0},180)};
 const frame=t=>{
  const dt=Math.min(.05,(t-last)/1000||.016);last=t;
- for(let i=0;i<4;i++){const h=dt/4;speed+=(Math.max(-1.6,Math.min(1.6,target-pos))*105-speed*15.5)*h;pos+=speed*h}
+ for(let i=0;i<4;i++){const h=dt/4;speed+=(lim(target-pos,-1.6,1.6)*105-speed*15.5)*h;pos+=speed*h}
  spread=Math.min(1,spread+dt*1.7);
  if(Math.abs(target-pos)<.004&&Math.abs(speed)<.03&&spread>=1){pos=target;speed=0;run=0;place();landed();return}
  place();run=requestAnimationFrame(frame)};
@@ -242,40 +474,78 @@ const roll=()=>{if(calm){pos=target;spread=1;place();return}if(!run){last=perfor
 const go=n=>{if(n){target+=n;pick(Math.sign(n));roll()}};
 const goTo=i=>{const d=wrap(i-target);go(d>N/2?d-N:d)};
 // the front one flips and shows its face
-const flip=async s=>{if(s.busy)return;s.busy=1;const t=s.querySelector('.turn'),m=s.querySelector('.mark'),e=s.querySelector('.eyes'),half=(a,b)=>calm?0:t.animate([{transform:sc(a,1)},{transform:sc(b,1)}],{duration:170,easing:'ease-in-out'}).finished;
+const sc=(x,y=x)=>`scale(${x},${y})`;
+const flip=async(s,i)=>{if(gl&&!calm){if(!G[i].spinning){G[i].spin=0;G[i].spinning=1}return}
+ if(s.busy)return;s.busy=1;const t=s.querySelector('.turn'),m=s.querySelector('.mark'),e=s.querySelector('.eyes'),half=(a,b)=>calm?0:t.animate([{transform:sc(a,1)},{transform:sc(b,1)}],{duration:170,easing:'ease-in-out'}).finished;
  for(const on of [1,0]){await half(1,0);m.setAttribute('visibility',on?'hidden':'visible');e.setAttribute('visibility',on?'visible':'hidden');await half(0,1);if(on)await new Promise(r=>setTimeout(r,1000))}
  s.busy=0};
 let hold=null;
 ring.onpointerdown=e=>{if(e.button)return;hold={id:e.pointerId,x:e.clientX,pos,v:0,moved:0}};
-ring.onpointermove=e=>{if(!hold||e.pointerId!=hold.id)return;const d=e.clientX-hold.x;if(!hold.moved&&Math.abs(d)<7)return;
+ring.onpointermove=e=>{const r=ring.getBoundingClientRect();if(e.pointerType!='touch'){mouse.x=lim((e.clientX-r.left)/r.width*2-1,-1,1);mouse.y=lim((e.clientY-r.top)/r.height*2-1,-1,1)}
+ if(!hold||e.pointerId!=hold.id)return;const d=e.clientX-hold.x;if(!hold.moved&&Math.abs(d)<7)return;
  if(!hold.moved){hold.moved=1;ring.setPointerCapture(e.pointerId);ring.classList.add('held');cancelAnimationFrame(run);run=0;speed=0;spread=1;hold.pos=pos;hold.x=e.clientX;return}
- const to=hold.pos-d/Math.max(130,Math.min(230,ring.clientWidth*.3));hold.v=hold.v*.6+(to-pos)*.4;pos=to;place();
+ const to=hold.pos-d/lim(ring.clientWidth*.3,130,230);hold.v=hold.v*.6+(to-pos)*.4;pos=to;place();
  const near=Math.round(pos);if(near!=target){const way=Math.sign(near-target);target=near;pick(way)}};
+ring.onpointerleave=()=>{mouse.x=mouse.y=0};
 const drop=()=>{if(!hold)return;const h=hold;hold=null;ring.classList.remove('held');if(!h.moved)return;ring.dragged=performance.now();
  const more=Math.abs(h.v)>.03?Math.sign(h.v):0;if(more&&Math.abs(pos+more*.5-target)>.5)go(more);else roll()};
 addEventListener('pointerup',drop);addEventListener('pointercancel',drop);
-ring.onclick=e=>{if(performance.now()-(ring.dragged||-999)<80)return;const s=e.target.closest('svg');if(!s)return;const i=+s.dataset.i;i==wrap(target)?flip(s):goTo(i)};
+ring.onclick=e=>{if(performance.now()-(ring.dragged||-999)<80)return;const s=e.target.closest('svg');if(!s)return;const i=+s.dataset.i;i==wrap(target)?flip(s,i):goTo(i)};
 $('#prev').onclick=()=>go(-1);$('#next').onclick=()=>go(1);
 $('#dots').onclick=e=>{const b=e.target.closest('button');if(b)goTo(+b.dataset.i)};
-$('#wheel').onkeydown=e=>{const n={ArrowLeft:-1,ArrowRight:1}[e.key];if(n){e.preventDefault();go(n)}};
+$('#wheel').onkeydown=e=>{if(e.target.matches('input'))return;const n={ArrowLeft:-1,ArrowRight:1}[e.key];if(n){e.preventDefault();go(n)}};
+if(gl)wake=alive(ring,paintRing);
 pick(0);level();place();
-let wide=innerWidth;addEventListener('resize',()=>{if(wide!=innerWidth){wide=innerWidth;level()}place()});
+let wide=innerWidth;addEventListener('resize',()=>{if(wide!=innerWidth){wide=innerWidth;level()}place();wakeHero()});
 if(document.fonts)document.fonts.ready.then(level);
 // the first time it is seen, the others come out from behind the first and the ring spins once
-if(!calm&&'IntersectionObserver'in window){spread=0;place();const io=new IntersectionObserver(x=>{if(x[0].isIntersecting){io.disconnect();target+=N;roll()}},{threshold:.5});io.observe(ring)}
+if(!calm){spread=0;place();const io=new IntersectionObserver(x=>{if(x[0].isIntersecting){io.disconnect();target+=N;roll()}},{threshold:.5});io.observe(ring)}
 
-// the shield: its eyes follow the pointer, five quick pokes break it
-const arc='M-110,50 Q0,-150 110,50 L62,72 Q0,-46 -62,72 Z',looks={calm:['M-80,-85 L116,0 L80,85 L-116,0 Z','M80,-85 L-116,0 L-80,85 L116,0 Z'],happy:[arc,arc],wink:['M-80,-85 L116,0 L80,85 L-116,0 Z',arc]};
-const face=n=>{$('#eyeA').setAttribute('d',looks[n][0]);$('#eyeB').setAttribute('d',looks[n][1])};face('calm');
-const g=$('#guard');
-if(!calm)addEventListener('pointermove',e=>{const r=g.getBoundingClientRect(),x=(e.clientX-r.left-r.width/2)/innerWidth,y=(e.clientY-r.top-r.height/2)/innerHeight;$('#eyes').setAttribute('transform',`translate(${Math.max(-1,Math.min(1,x*1.6))*48} ${Math.max(-1,Math.min(1,y*1.6))*34})`)},{passive:true});
+/* ---- the big shield, with the twelve flying around it ---- */
+const g=$('#guard'),tag=$('#tag'),H={rx:0,ry:0,tx:0,ty:0,ang:0,vel:.22,kick:0,cut:0,to:0,face:12,blink:3,near:-1,spots:[],in:calm?1:0};
+const face=n=>{H.face=12+Object.keys(looks).indexOf(n);$('#eyeA').setAttribute('d',looks[n][0]);$('#eyeB').setAttribute('d',looks[n][1]);wakeHero()};
+const paintHero=(dt,t)=>{
+ if(!gl)return;const [w,h]=big3.size();if(!w)return;big3.clear();
+ const U=Math.min(h*.36,w*.33),s=Math.min(1,dt*5);
+ H.rx+=(H.ty-H.rx)*s;H.ry+=(H.tx-H.ry)*s;H.kick*=Math.exp(-dt*5);H.cut+=(H.to-H.cut)*Math.min(1,dt*9);H.in=Math.min(1,H.in+dt/1.5);
+ if(!H.held)H.vel+=(.22-H.vel)*Math.min(1,dt*1.2);if(!calm)H.ang+=H.vel*dt;
+ if(!calm){H.blink-=dt;if(H.blink<-.16)H.blink=2.5+Math.random()*3.5}
+ const come=1-(1-H.in)**4,shut=H.blink<0?Math.max(.08,Math.abs(H.blink+.08)/.08):1,sway=calm?0:1;
+ const base={x:0,y:Math.sin(t*1.1)*9*sway+4,z:0,s:U*(.55+.45*come)*(1+H.kick*.07),rx:H.rx*.38+Math.sin(t*.8)*.05*sway+H.kick*.5,ry:H.ry*.62+Math.sin(t*.6)*.14*sway+(1-come)*-3.6,rz:Math.sin(t*.5)*.025*sway,cell:H.face,ex:H.ry*.035,ey:H.rx*.028,blink:H.face==12?shut:1,glow:.12};
+ const X=Math.min(U*1.62,w*.5-U*.2),Z=U*1.5,open=come*come;
+ H.spots=apps.map((a,i)=>{const q=H.ang+i*TAU/N,x=Math.cos(q)*X*open,z=Math.sin(q)*Z*open,y=-Math.sin(q)*U*.36*open+Math.cos(q)*U*.3*open,k=big3.F/(big3.F-z),hot=i==H.near;H.up=H.up||[];H.up[i]=(H.up[i]||0)+((hot?1:0)-(H.up[i]||0))*Math.min(1,dt*10);
+  const o={x,y:y-U*.06,z,s:U*.19*(1+.35*H.up[i]),rx:.05,ry:Math.cos(q)*.45+Math.sin(t+i)*.12*sway,rz:-.12+Math.sin(t*.9+i*2)*.05*sway,cell:cellOf(i),fade:lim(.66+Math.sin(q)*.4,.3,1),alpha:open,glow:.1+H.up[i]*.5};
+  o.px=w/2+x*k;o.py=h/2-o.y*k;o.pr=o.s*k*1.05;return o});
+ const flyers=H.spots.slice().sort((a,b)=>a.z-b.z);
+ for(const o of flyers)if(o.z<=0)big3.draw(o);
+ if(H.cut>.004)for(const c of [-1,1])big3.draw({...base,cut:c,x:base.x+c*U*.2*H.cut,rz:base.rz-c*.24*H.cut,ry:base.ry+c*.35*H.cut});else big3.draw(base);
+ for(const o of flyers)if(o.z>0)big3.draw(o);
+ if(H.near>=0){const o=H.spots[H.near];tag.style.transform=`translate(${lim(o.px-tag.offsetWidth/2,4,w-tag.offsetWidth-4)}px,${o.py-o.pr-44}px)`}};
+let wakeHero=()=>{};if(gl)wakeHero=alive(g,paintHero);
+face('calm');
+const over=e=>{const r=g.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let hit=-1,z=-1e9;H.spots.forEach((o,i)=>{if(Math.hypot(o.px-x,o.py-y)<o.pr+5&&o.z>z&&(o.z>0||Math.hypot(x-r.width/2,y-r.height/2)>r.height*.27)){z=o.z;hit=i}});return hit};
+if(!calm)addEventListener('pointermove',e=>{const r=g.getBoundingClientRect(),x=(e.clientX-r.left-r.width/2)/innerWidth,y=(e.clientY-r.top-r.height/2)/innerHeight;H.tx=lim(x*1.6,-1,1);H.ty=lim(y*1.6,-1,1);if(!gl)$('#eyes').setAttribute('transform',`translate(${H.tx*48} ${H.ty*34})`)},{passive:true});
+// drag it and the twelve spin faster
+g.onpointerdown=e=>{if(e.button)return;H.held={x:e.clientX,from:e.clientX,id:e.pointerId}};
+g.addEventListener('pointermove',e=>{
+ if(H.held&&e.pointerId==H.held.id){const d=e.clientX-H.held.x;H.held.x=e.clientX;if(Math.abs(e.clientX-H.held.from)>7)H.held.moved=1;if(H.held.moved){H.ang-=d*.006;H.vel=lim(H.vel*.7-d*.11,-7,7)}}
+ const n=e.pointerType=='touch'?-1:over(e);if(n!=H.near){H.near=n;tag.style.opacity=n<0?0:1;if(n>=0)tag.textContent=apps[n].n;g.style.cursor=n<0?'':'pointer'}});
+g.onpointerleave=()=>{H.near=-1;tag.style.opacity=0};
+const free=()=>{if(H.held){if(H.held.moved)H.dragged=performance.now();H.held=null}};addEventListener('pointerup',free);addEventListener('pointercancel',free);
 let pokes=0,at=0,rest;
-const poke=()=>{const t=performance.now();pokes=t-at<1500?pokes+1:1;at=t;clearTimeout(rest);face(pokes%2?'wink':'happy');
- if(pokes>=5){pokes=0;g.classList.add('broken');setTimeout(()=>$('#secret').showModal(),650)}else rest=setTimeout(()=>face('calm'),900)};
-g.onclick=poke;g.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();poke()}};
+const poke=()=>{const t=performance.now();pokes=t-at<1500?pokes+1:1;at=t;clearTimeout(rest);face(pokes%2?'wink':'happy');H.kick=1;
+ if(pokes>=5){pokes=0;H.to=1;g.classList.add('broken');setTimeout(()=>$('#secret').showModal(),900)}else rest=setTimeout(()=>face('calm'),900)};
+g.onclick=e=>{if(performance.now()-(H.dragged||-999)<80)return;const n=gl?over(e):-1;if(n>=0){$('#menu').scrollIntoView({behavior:calm?'auto':'smooth'});setTimeout(()=>goTo(n),calm?0:700)}else poke()};
+g.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();poke()}};
 $('#shut').onclick=()=>$('#secret').close();
-$('#secret').onclose=()=>{g.classList.remove('broken');face('calm')};
+$('#secret').onclose=()=>{H.to=0;g.classList.remove('broken');face('calm')};
 document.querySelectorAll('.cta a').forEach(a=>{a.onmouseenter=()=>face('happy');a.onmouseleave=()=>face('calm')});
+
+/* ---- twelve slabs close into one file ---- */
+const pile=$('#pile');
+pile.innerHTML=apps.map((a,i)=>`<i style="--k:${i}"><svg viewBox="60 40 904 960" color="#fff">${shield(a)}</svg></i>`).join('')+`<i style="--k:12"><svg viewBox="60 40 904 960" color="#0b0b0f"><path fill="currentColor" d="${B}"/><path fill="#fff" d="${eyes}"/></svg></i>`;
+const squeeze=()=>{const r=pile.parentNode.getBoundingClientRect(),v=calm?.6:lim((r.top+r.height*.5-innerHeight*.42)/(innerHeight*.5),0,1);pile.style.setProperty('--o',v.toFixed(3))};
+addEventListener('scroll',squeeze,{passive:true});addEventListener('resize',squeeze);squeeze();
 
 // reaction game
 const pad=$('#pad');let state='idle',timer,start,best=null;
