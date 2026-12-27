@@ -18,6 +18,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 1024'%3E%3Crect width='1024' height='1024' rx='200' fill='%230b0b0f'/%3E%3Cg transform='translate(102 92) scale(.8)'%3E%3Cpath fill='%23fff' d='M512,60 L913,222 L913,538 C913,750 760,900 512,973 C264,900 111,750 111,538 L111,222 Z'/%3E%3Cpath d='M275,385 471,470 434,554 239,469zM749,385 553,470 590,554 785,469z' fill='%230b0b0f'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<script>try{if(localStorage.getItem("sm-mood")=="light")document.documentElement.classList.add("light")}catch{}</script>
 <style>
 :root{color-scheme:dark;--ink:#0b0b0f;--paper:#fff;--soft:#b9b9c6;--panel:#17171d;--line:#2c2c36;--ice:#39d4e8;--warn:#ffb830;--bad:#ff4d4d;--head:Lalezar,"Segoe UI",Tahoma,sans-serif}
 *{box-sizing:border-box;min-width:0}
@@ -191,6 +192,42 @@ input[type=range]{display:block;width:100%;height:30px;margin:0;accent-color:var
  .win .work{position:static;min-height:22em}
  .chip{bottom:auto;top:1.2em;left:-1%;padding:.45em 1em .55em;transform:translateZ(60px)}.chip b{font-size:1.7em}
 }
+/* two moods: black always comes first, white only when it is picked */
+:root{--edge:#a9a9b8;--edge2:#2c2c37;--glow:#24242d}
+html.light{color-scheme:light;--ink:#fff;--paper:#0b0b0f;--soft:#4a4a55;--panel:#ebebf0;--line:#d3d3dc;--edge:#55555f;--edge2:#c3c3ce;--glow:#e4e4ec}
+body,header,.menu,#pad{transition:background-color .45s,color .45s}
+.white{background:none;color:inherit}.white .lead{color:var(--soft)}
+section+section{border-top:1px solid var(--line)}
+.menu{background:radial-gradient(520px 330px at 50% 190px,var(--glow),transparent) var(--ink);border:1px solid var(--line)}
+#pad{background:var(--panel);box-shadow:0 7px 0 var(--edge2),0 14px 0 var(--line),0 34px 40px #0005}
+#pad:active{box-shadow:0 1px 0 var(--edge2),0 3px 0 var(--line),0 12px 18px #0005}
+#pad.wait{color:#fff}#pad.go{color:#0b0b0f}
+dialog{background:var(--panel);color:var(--paper)}dialog .btn{background:var(--paper);color:var(--ink)}
+.btn,.end .btn,dialog .btn{box-shadow:0 5px 0 var(--edge)}.btn.dark{box-shadow:0 5px 0 var(--edge2)}
+.btn:active,.end .btn:active,dialog .btn:active{box-shadow:0 1px 0 var(--edge)}
+/* the programs themselves are black, so their windows stay black */
+.win{--ink:#0b0b0f;--paper:#fff;--soft:#b9b9c6;--panel:#17171d;--line:#2c2c36;color:#fff}
+.light .win>.under{opacity:.4}
+.light .chip{border:1px solid #d3d3dc}
+#guard>svg path[fill="#fff"]{fill:var(--paper)}#guard>svg #eyes{fill:var(--ink)}.light #guard>svg path[fill="#dcdce4"]{fill:#2c2c36}
+.ring .turn{color:var(--paper)}.ring .mark[stroke]{stroke:var(--ink)}.ring .mark:not([stroke]),.ring .eyes{fill:var(--ink)}
+.pile i:last-child svg{color:var(--ink)}.pile i:last-child path+path{fill:var(--paper)}
+
+/* the two buttons: thick little shields, cut from stacked slices */
+.mood{display:flex;gap:2px;direction:ltr;flex:none}
+.mood button{width:46px;height:50px;display:grid;place-items:center;perspective:170px;-webkit-tap-highlight-color:transparent}
+.mood span{position:relative;display:block;width:31px;height:35px;transform-style:preserve-3d;transform:rotateX(10deg) rotateY(-38deg) scale(.86);transition:transform .45s cubic-bezier(.3,1.7,.5,1)}
+.mood button:hover span{transform:rotateX(6deg) rotateY(-14deg) scale(.98)}
+.mood [aria-pressed=true] span{transform:rotateX(8deg) rotateY(24deg) scale(1.1)}
+.mood button:active span{transform:rotateX(0) rotateY(0) scale(.84)}
+.mood i{position:absolute;inset:0;clip-path:polygon(50% 0,100% 17%,100% 53%,96% 66%,88% 78%,74% 90%,50% 100%,26% 90%,12% 78%,4% 66%,0 53%,0 17%);transform:translateZ(calc(var(--k)*1.5px - 5px));background:var(--side)}
+.mood i:last-child{background:var(--rim);display:grid;place-items:center}
+.mood i:last-child::before{content:"";position:absolute;inset:2px;clip-path:inherit;background:var(--top)}
+.mood svg{position:relative;width:17px;height:17px;color:var(--sign)}
+.mood .k{--side:#55555f;--rim:#8d8d9b;--top:#0b0b0f;--sign:#fff}
+.mood .w{--side:#a2a2b0;--rim:#d9d9e2;--top:#fff;--sign:#0b0b0f}
+.light .mood .w{--side:#8a8a98;--rim:#a5a5b2}
+@media(max-width:520px){header .in{gap:10px}header .logo{font-size:20px}header .join .far{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -198,7 +235,8 @@ input[type=range]{display:block;width:100%;height:30px;margin:0;accent-color:var
 <header><div class="in">
   <a class="logo" href="#top">SECRET MENU</a>
   <a class="hide" href="#menu">المنيو</a><a class="hide" href="#how">كيف يشتغل</a><a class="hide" href="#game">تحدّى الدرع</a>
-  <a class="join" href="https://discord.gg/xce" target="_blank" rel="noopener">ديسكورد XCE</a>
+<div class="mood" role="group" aria-label="لون الموقع"><button class="k" data-m="dark" aria-label="أسود" title="أسود"><span><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i><i style="--k:6"></i><i style="--k:7"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15 3a9.5 9.5 0 1 0 6 14A8.5 8.5 0 0 1 15 3z"/></svg></i></span></button><button class="w" data-m="light" aria-label="أبيض" title="أبيض"><span><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i><i style="--k:6"></i><i style="--k:7"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.4" fill="currentColor"/><path d="M12 1.8v2.4M12 19.8v2.4M1.8 12h2.4M19.8 12h2.4M4.8 4.8l1.7 1.7M17.5 17.5l1.7 1.7M4.8 19.2l1.7-1.7M17.5 6.5l1.7-1.7"/></svg></i></span></button></div>
+  <a class="join" href="https://discord.gg/xce" target="_blank" rel="noopener" aria-label="ديسكورد XCE"><span class="far">ديسكورد </span>XCE</a>
 </div></header>
 
 <main id="top">
@@ -245,7 +283,7 @@ input[type=range]{display:block;width:100%;height:30px;margin:0;accent-color:var
   <button id="pad">اضغط وابدأ</button>
 </div></section>
 
-<section class="band"><div class="in">
+<section class="band" id="ask"><div class="in">
   <h2 style="margin-bottom:18px">قبل ما تسأل</h2>
   <details><summary>ليش ويندوز يحذّرني لما أفتحه؟</summary><p>لأن البرنامج بدون توقيع رقمي، والتوقيع يكلّف فلوس كل سنة. التحذير طبيعي لأي برنامج جديد. إذا مو مرتاح افحصه أول، وحمّله من الديسكورد حقنا بس.</p></details>
   <details><summary>ينفع مع أي لعبة؟</summary><p>الأشياء اللي تطلع فوق اللعبة تحتاجها تكون Borderless أو Windowed. وما فيه أي درع يعدّل على ملفات اللعبة. بعض الألعاب والبطولات تمنع الكروسهير الخارجي، فشيّك على قوانين لعبتك.</p></details>
@@ -255,7 +293,7 @@ input[type=range]{display:block;width:100%;height:30px;margin:0;accent-color:var
 
 <section class="band white end"><div class="in">
   <h2>المنيو ينتظرك</h2><p>التحميل والتحديثات والطقطقة، كلها في ديسكورد XCE.</p>
-  <a class="btn" style="background:var(--ink);color:var(--paper)" href="https://discord.gg/xce" target="_blank" rel="noopener">ادخل الديسكورد</a>
+  <a class="btn" href="https://discord.gg/xce" target="_blank" rel="noopener">ادخل الديسكورد</a>
 </div></section>
 </main>
 <footer><span class="ltr">SECRET MENU · XCE</span><span>الأصوات من <a href="https://elevenlabs.io" target="_blank" rel="noopener" class="ltr">elevenlabs.io</a>، وللاستخدام غير التجاري</span><span>فيه شي سري بالصفحة. الدرع الكبير يعرفه.</span></footer>
@@ -289,7 +327,7 @@ const Forge=(canvas,marks,faces)=>{
  const count=out.length/6;
  const vs=`attribute vec3 p,m;uniform mat3 R;uniform vec3 T;uniform vec2 V;uniform float S,F,Y;varying vec3 l,ln,w;
 void main(){l=p;ln=m;vec3 q=R*p*S;q.y*=Y;q+=T;w=q;float k=(F-q.z)/F;float n=(F-700.)/F,f=(F+2600.)/F,b=2./(1./f-1./n);gl_Position=vec4(q.xy/V*2.,(1.-b/f)*k+b,k);}`;
- const fs=`precision highp float;varying vec3 l,ln,w;uniform mat3 R;uniform sampler2D A;uniform vec2 C,E,eye;uniform vec3 tint;uniform float F,Y,cut,blink,fade,alpha,floorY,glow;
+ const fs=`precision highp float;varying vec3 l,ln,w;uniform mat3 R;uniform sampler2D A;uniform vec2 C,E,eye;uniform vec3 tint,bg,sign;uniform float F,Y,cut,blink,fade,alpha,floorY,glow;
 vec2 at(vec2 u,vec2 c,float e){if(e>.5){u-=eye;u.y=(u.y-.459)/blink+.459;}return (clamp(u,.02,.98)+c)/4.;}
 float zig(float y){float x=mix(512.,560.,clamp((y-60.)/160.,0.,1.));x=mix(x,460.,clamp((y-220.)/180.,0.,1.));x=mix(x,560.,clamp((y-400.)/160.,0.,1.));x=mix(x,470.,clamp((y-560.)/180.,0.,1.));return mix(x,512.,clamp((y-740.)/233.,0.,1.));}
 void main(){
@@ -305,18 +343,18 @@ void main(){
  vec3 key=normalize(vec3(-.5,.75,.75)),side=normalize(vec3(.95,.05,.18)),r=reflect(-v,N);
  float dif=max(dot(N,key),0.),fr=pow(1.-max(dot(N,v),0.),3.);
  float box=smoothstep(.72,.93,dot(r,normalize(vec3(-.42,.6,.68)))),strip=smoothstep(.10,.02,abs(r.x-.62+r.y*.18))*step(0.,r.z+.4);
- vec3 al=mix(tint*.93,vec3(.036,.036,.05),m);
+ vec3 al=mix(tint*.93,sign,m);
  if(cut!=0.&&inside)al=vec3(.2,.2,.24);
  vec3 c=al*(.52+.62*dif+.22*max(dot(N,side),0.));
  c+=(box*.13+strip*.11)*mix(1.,1.5,m)+fr*.16+glow*fr;
- c=mix(vec3(.043,.043,.059),c,fade);
+ c=mix(bg,c,fade);
  float a=alpha;if(Y<0.)a*=clamp(1.+(w.y-floorY)/95.,0.,1.);
  gl_FragColor=vec4(c*a,a);}`;
  const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)&&!gl.isContextLost())console.warn(gl.getShaderInfoLog(o));return o};
  const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);
  if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return null;
  gl.useProgram(pr);
- const U={};for(const k of ['R','T','V','S','F','Y','A','C','E','eye','tint','cut','blink','fade','alpha','floorY','glow'])U[k]=gl.getUniformLocation(pr,k);
+ const U={};for(const k of ['R','T','V','S','F','Y','A','C','E','eye','tint','cut','blink','fade','alpha','floorY','glow','bg','sign'])U[k]=gl.getUniformLocation(pr,k);
  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(out),gl.STATIC_DRAW);
  for(const [k,o] of [['p',0],['m',12]]){const a=gl.getAttribLocation(pr,k);gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,3,gl.FLOAT,false,24,o)}
  // every mark and face sits in one 4 x 4 sheet: 0-11 the programs, 12-14 the faces
@@ -335,8 +373,9 @@ void main(){
  return{F,
   get lost(){return gl.isContextLost()},
   size(){const k=Math.min(devicePixelRatio||1,2),a=canvas.clientWidth,b=canvas.clientHeight;if(a!=w||b!=h||canvas.width!=Math.round(a*k)){w=a;h=b;canvas.width=Math.round(a*k);canvas.height=Math.round(b*k);gl.viewport(0,0,canvas.width,canvas.height);gl.uniform2f(U.V,w,h)}return[w,h]},
+  mood(v){const m=(a,b)=>a.map((x,i)=>x+(b[i]-x)*v);this.tint=m([1,1,1.01],[.1,.1,.125]);gl.uniform3fv(U.bg,m([.043,.043,.059],[1,1,1]));gl.uniform3fv(U.sign,m([.036,.036,.05],[.97,.97,.98]))},
   clear(){gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)},
-  draw(o){const c=o.cell||0,flip=o.floor!=null,q=o.tint||[1,1,1.01];
+  draw(o){const c=o.cell||0,flip=o.floor!=null,q=this.tint;
    gl.uniformMatrix3fv(U.R,false,turn(o.rx||0,o.ry||0,o.rz||0));
    gl.uniform3f(U.T,o.x||0,flip?2*o.floor-o.y:o.y||0,o.z||0);gl.uniform1f(U.S,o.s);gl.uniform1f(U.Y,flip?-1:1);gl.uniform1f(U.floorY,o.floor||0);
    gl.uniform2f(U.C,c%4,c>>2);gl.uniform2f(U.E,0,3);gl.uniform2f(U.eye,o.ex||0,o.ey||0);gl.uniform1f(U.blink,o.blink||1);
@@ -402,6 +441,9 @@ document.documentElement.classList.toggle('gl',gl);
 const alive=(el,paint)=>{let on=0,id=0,was=0;const f=t=>{id=0;const dt=Math.min(.05,(t-was)/1000);was=t;paint(dt,t/1000);if(on&&!calm)id=requestAnimationFrame(f)};
  new IntersectionObserver(x=>{on=x[x.length-1].isIntersecting;if(on&&!id){was=performance.now();id=requestAnimationFrame(f)}}).observe(el);
  return()=>{if(on&&!id){was=performance.now();id=requestAnimationFrame(f)}}};
+// black or white: the shields change colour while they turn once
+let light=document.documentElement.classList.contains('light'),since=-9e9;
+const turnAt=()=>calm?1:lim((performance.now()-since)/750,0,1),moodAt=()=>{const p=turnAt(),e=p*p*(3-2*p);return light?e:1-e},extra=()=>{const p=turnAt();return p<1?TAU*(1-(1-p)**3):0};
 const cellOf=i=>apps[i].y?i:12;
 
 /* ---- the ring ---- */
@@ -435,7 +477,7 @@ const wave=(t,n)=>Math.sin(t*TAU*n)*(1-t),hop=t=>Math.abs(Math.sin(t*Math.PI*3))
 const acts=[t=>({blink:1-.93*Math.max(0,Math.sin(t*TAU*2))**6}),t=>({rx:.4*Math.sin(t*TAU)*Math.sin(t*Math.PI),ry:.55*Math.sin(t*TAU+1.5)*Math.sin(t*Math.PI)}),t=>({s:1+.16*wave(t,1.5)}),t=>({y:44*hop(t),rz:.12*wave(t,4)}),t=>({rz:.1*wave(t,6),rx:.12*wave(t,5)}),t=>({ry:1*Math.sin(t*Math.PI*2)*(1-t)}),t=>({rz:.32*wave(t,2.5)}),t=>({y:60*hop(t)}),t=>({rz:ease(t)*TAU,s:1-.18*Math.sin(t*Math.PI)}),t=>({rz:.3*wave(t,1.5),rx:.15*wave(t,1)}),t=>({ry:ease(t)*TAU}),t=>({rx:.4*wave(t,2.5)})];
 const long=[1.2,1.5,.9,.8,1,1.1,1.1,1.1,1,1.8,.9,1.1];
 const paintRing=(dt,t)=>{
- if(!gl)return;const [w,h]=ring3.size();if(!w)return;ring3.clear();
+ if(!gl)return;const [w,h]=ring3.size();if(!w)return;ring3.mood(moodAt());ring3.clear();const whirl=extra();
  mouse.sx+=(mouse.x-mouse.sx)*Math.min(1,dt*7);mouse.sy+=(mouse.y-mouse.sy)*Math.min(1,dt*7);
  const list=G.map((g,i)=>[g,i]).filter(([g])=>g.a>.01).sort((a,b)=>Math.abs(b[0].d)-Math.abs(a[0].d));
  const mk=([g,i])=>{const front=1-Math.min(1,Math.abs(g.d)),U=158*(g.big||1);let m={};
@@ -443,7 +485,7 @@ const paintRing=(dt,t)=>{
   if(g.spinning){g.spin+=dt;}
   const sp=g.spinning?(g.spin<.55?ease(g.spin/.55)*Math.PI:g.spin<1.7?Math.PI:g.spin<2.25?Math.PI*(1+ease((g.spin-1.7)/.55)):0):0;if(g.spinning&&g.spin>=2.25)g.spinning=0;
   const idle=calm?0:Math.sin(t*1.1+i)*.05;
-  return{x:g.x,y:31+(m.y||0)*(g.big||1)+(calm?0:Math.sin(t*1.4+i*2)*3),z:g.z,s:U*(m.s||1),rx:-.02+(m.rx||0)+mouse.sy*.28*front+idle*.5,ry:-.68*Math.tanh(g.d*1.15)-speed*.09+(m.ry||0)+sp+mouse.sx*.42*front+idle,rz:m.rz||0,blink:m.blink||1,cell:cellOf(i),fade:lim(1.04-Math.abs(g.d)*.29,.2,1),alpha:g.a,glow:front*.1}};
+  return{x:g.x,y:31+(m.y||0)*(g.big||1)+(calm?0:Math.sin(t*1.4+i*2)*3),z:g.z,s:U*(m.s||1),rx:-.02+(m.rx||0)+mouse.sy*.28*front+idle*.5,ry:-.68*Math.tanh(g.d*1.15)-speed*.09+(m.ry||0)+sp+whirl+mouse.sx*.42*front+idle,rz:m.rz||0,blink:m.blink||1,cell:cellOf(i),fade:lim(1.04-Math.abs(g.d)*.29,.2,1),alpha:g.a,glow:front*.1}};
  const items=list.map(mk),floor=31-158*(G[0].big||1)*.93-6;
  for(const o of items)ring3.draw({...o,floor,alpha:o.alpha*.3});
  for(const o of items)ring3.draw(o)};
@@ -453,7 +495,7 @@ const tune=i=>{ // the windows you can really play with
  if(a.k=='aim'){let s=2,c=2;const f=()=>{show.querySelectorAll('.xh').forEach(x=>{x.setAttribute('d',shapes[s][1]);x.setAttribute('stroke',inks[c][1]);x.style.filter='drop-shadow(0 0 1px #000)'});$('#shapes').querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-pressed',k==s));$('#inks').querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-pressed',k==c))};
   $('#shapes').onclick=e=>{const b=e.target.closest('button');if(b){s=+b.dataset.i;f()}};$('#inks').onclick=e=>{const b=e.target.closest('button');if(b){c=+b.dataset.i;f()}};f()}
  show.querySelectorAll('.work>*').forEach((e,k)=>e.style.setProperty('--i',k))};
-const pick=way=>{const i=wrap(target);visit++;show.innerHTML=card(apps[i]);tune(i);tilt();if(way)$('#now').textContent=apps[i].n+'. '+apps[i].t;dots.forEach((b,k)=>b.setAttribute('aria-current',k==i));
+const pick=way=>{const i=wrap(target);visit++;show.innerHTML=card(apps[i]);tune(i);tilt();if(way){$('#now').textContent=apps[i].n+'. '+apps[i].t}dots.forEach((b,k)=>b.setAttribute('aria-current',k==i));
  if(calm||!way)return;
  const o={duration:520,easing:'cubic-bezier(.2,.8,.3,1)'};
  show.querySelector('header').animate([{opacity:0,transform:`translateX(${way*50}px)`},{opacity:1,transform:'none'}],o);
@@ -505,16 +547,16 @@ if(!calm){spread=0;place();const io=new IntersectionObserver(x=>{if(x[0].isInter
 const g=$('#guard'),tag=$('#tag'),H={rx:0,ry:0,tx:0,ty:0,ang:0,vel:.22,kick:0,cut:0,to:0,face:12,blink:3,near:-1,spots:[],in:calm?1:0};
 const face=n=>{H.face=12+Object.keys(looks).indexOf(n);$('#eyeA').setAttribute('d',looks[n][0]);$('#eyeB').setAttribute('d',looks[n][1]);wakeHero()};
 const paintHero=(dt,t)=>{
- if(!gl)return;const [w,h]=big3.size();if(!w)return;big3.clear();
+ if(!gl)return;const [w,h]=big3.size();if(!w)return;big3.mood(moodAt());big3.clear();const whirl=extra();
  const U=Math.min(h*.36,w*.33),s=Math.min(1,dt*5);
  H.rx+=(H.ty-H.rx)*s;H.ry+=(H.tx-H.ry)*s;H.kick*=Math.exp(-dt*5);H.cut+=(H.to-H.cut)*Math.min(1,dt*9);H.in=Math.min(1,H.in+dt/1.5);
  if(!H.held)H.vel+=(.22-H.vel)*Math.min(1,dt*1.2);if(!calm)H.ang+=H.vel*dt;
  if(!calm){H.blink-=dt;if(H.blink<-.16)H.blink=2.5+Math.random()*3.5}
  const come=1-(1-H.in)**4,shut=H.blink<0?Math.max(.08,Math.abs(H.blink+.08)/.08):1,sway=calm?0:1;
- const base={x:0,y:Math.sin(t*1.1)*9*sway+4,z:0,s:U*(.55+.45*come)*(1+H.kick*.07),rx:H.rx*.38+Math.sin(t*.8)*.05*sway+H.kick*.5,ry:H.ry*.62+Math.sin(t*.6)*.14*sway+(1-come)*-3.6,rz:Math.sin(t*.5)*.025*sway,cell:H.face,ex:H.ry*.035,ey:H.rx*.028,blink:H.face==12?shut:1,glow:.12};
+ const base={x:0,y:Math.sin(t*1.1)*9*sway+4,z:0,s:U*(.55+.45*come)*(1+H.kick*.07),rx:H.rx*.38+Math.sin(t*.8)*.05*sway+H.kick*.5,ry:H.ry*.62+Math.sin(t*.6)*.14*sway+(1-come)*-3.6+whirl,rz:Math.sin(t*.5)*.025*sway,cell:H.face,ex:H.ry*.035,ey:H.rx*.028,blink:H.face==12?shut:1,glow:.12};
  const X=Math.min(U*1.62,w*.5-U*.2),Z=U*1.5,open=come*come;
  H.spots=apps.map((a,i)=>{const q=H.ang+i*TAU/N,x=Math.cos(q)*X*open,z=Math.sin(q)*Z*open,y=-Math.sin(q)*U*.36*open+Math.cos(q)*U*.3*open,k=big3.F/(big3.F-z),hot=i==H.near;H.up=H.up||[];H.up[i]=(H.up[i]||0)+((hot?1:0)-(H.up[i]||0))*Math.min(1,dt*10);
-  const o={x,y:y-U*.06,z,s:U*.19*(1+.35*H.up[i]),rx:.05,ry:Math.cos(q)*.45+Math.sin(t+i)*.12*sway,rz:-.12+Math.sin(t*.9+i*2)*.05*sway,cell:cellOf(i),fade:lim(.66+Math.sin(q)*.4,.3,1),alpha:open,glow:.1+H.up[i]*.5};
+  const o={x,y:y-U*.06,z,s:U*.19*(1+.35*H.up[i]),rx:.05,ry:whirl+Math.cos(q)*.45+Math.sin(t+i)*.12*sway,rz:-.12+Math.sin(t*.9+i*2)*.05*sway,cell:cellOf(i),fade:lim(.66+Math.sin(q)*.4,.3,1),alpha:open,glow:.1+H.up[i]*.5};
   o.px=w/2+x*k;o.py=h/2-o.y*k;o.pr=o.s*k*1.05;return o});
  const flyers=H.spots.slice().sort((a,b)=>a.z-b.z);
  for(const o of flyers)if(o.z<=0)big3.draw(o);
@@ -546,6 +588,11 @@ const pile=$('#pile');
 pile.innerHTML=apps.map((a,i)=>`<i style="--k:${i}"><svg viewBox="60 40 904 960" color="#fff">${shield(a)}</svg></i>`).join('')+`<i style="--k:12"><svg viewBox="60 40 904 960" color="#0b0b0f"><path fill="currentColor" d="${B}"/><path fill="#fff" d="${eyes}"/></svg></i>`;
 const squeeze=()=>{const r=pile.parentNode.getBoundingClientRect(),v=calm?.6:lim((r.top+r.height*.5-innerHeight*.42)/(innerHeight*.5),0,1);pile.style.setProperty('--o',v.toFixed(3))};
 addEventListener('scroll',squeeze,{passive:true});addEventListener('resize',squeeze);squeeze();
+
+/* ---- black or white ---- */
+const moods=[...document.querySelectorAll('.mood button')],mood=(on,save)=>{light=on;document.documentElement.classList.toggle('light',on);$('meta[name=theme-color]').content=on?'#ffffff':'#0b0b0f';moods.forEach(b=>b.setAttribute('aria-pressed',(b.dataset.m=='light')==on));
+ if(save){since=performance.now();try{localStorage.setItem('sm-mood',on?'light':'dark')}catch{}}wake();wakeHero()};
+moods.forEach(b=>b.onclick=()=>{const on=b.dataset.m=='light';if(on!=light)mood(on,1)});mood(light);
 
 // reaction game
 const pad=$('#pad');let state='idle',timer,start,best=null;
